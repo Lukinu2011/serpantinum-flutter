@@ -124,6 +124,8 @@ Le plugin cherche une nouvelle version à l'ouverture de l'onglet, au plus toute
 
 Si des fichiers de Flutter ont été modifiés, rien n'est mis à jour et le plugin le signale. Seuls ses fichiers `pubspec.lock`, que Flutter écrit lui-même, sont remis dans leur état d'origine. Si Flutter a été installé par un gestionnaire de paquets, mets-le à jour avec celui-ci.
 
+Une nouvelle version de Flutter peut demander des outils Android (Gradle, le plugin Android ou Kotlin) plus récents que ceux d'un projet. Le build échoue alors, et le plugin indique l'outil trop ancien et la version nécessaire. Flutter donne le fichier à modifier dans les messages.
+
 ## Bon à savoir
 
 - Dans le panneau, l'app tourne comme une app Linux : le projet a besoin d'un dossier `linux` (`flutter create --platforms=linux .` l'ajoute), et les plugins réservés à Android ou iOS n'y marchent pas. **Flash** montre le résultat réel sur le téléphone.

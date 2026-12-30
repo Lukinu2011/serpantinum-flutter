@@ -540,7 +540,17 @@ PluginMain {
         else setBuild("denied");
     }
 
+    // Why Flutter refused the Android tools of the project, too old for it, else empty.
+    function outdatedTool(log) {
+        for (const line of log) {
+            const match = line.match(/Your project's (.+?) version \((.+?)\) is lower than Flutter's minimum supported version of (\d+(?:\.\d+)*)/);
+            if (match) return tr("tool_outdated", { "tool": match[1], "version": match[2], "minimum": match[3] });
+        }
+        return "";
+    }
+
     function endJob(code, key, args, log, detail) {
+        const reason = key === "build_failed" ? outdatedTool(log) : "";
         if (code === 127) {
             flutterMissing = true;
             setBuild("no_program", { "name": "flutter" });
@@ -548,11 +558,11 @@ PluginMain {
             buildFailed = ["build_failed", "flash_failed", "flash_signature", "flutter_failed", "flutter_changed"].indexOf(key) >= 0;
             if (buildFailed) {
                 clearLines();
-                lines = log.slice(-60);
+                lines = log.slice(-60).concat(reason ? [reason] : []);
             }
             setBuild(key, args);
         }
-        plugin.notify(buildStatus, key === "flash_signature" ? tr("flash_signature_text") : buildFailed ? log.slice(-3).join("\n") : detail);
+        plugin.notify(buildStatus, key === "flash_signature" ? tr("flash_signature_text") : reason ? reason : buildFailed ? log.slice(-3).join("\n") : detail);
     }
 
     function cancelBuild() {

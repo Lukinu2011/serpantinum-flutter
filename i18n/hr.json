@@ -85,5 +85,6 @@
   "flutter_updating": "Ažuriranje Fluttera na {version}…",
   "flutter_updated": "Flutter je ažuriran na {version}",
   "flutter_failed": "Ažuriranje Fluttera nije uspjelo",
-  "flutter_changed": "Datoteke Fluttera su izmijenjene: ažuriraj ga u terminalu"
+  "flutter_changed": "Datoteke Fluttera su izmijenjene: ažuriraj ga u terminalu",
+  "tool_outdated": "{tool} {version} je prestar za Flutter: potrebna je verzija {minimum} ili novija"
 }

@@ -85,5 +85,6 @@
   "flutter_updating": "Updating Flutter to {version}…",
   "flutter_updated": "Flutter updated to {version}",
   "flutter_failed": "Update of Flutter failed",
-  "flutter_changed": "Files of Flutter were changed: update it in a terminal"
+  "flutter_changed": "Files of Flutter were changed: update it in a terminal",
+  "tool_outdated": "{tool} {version} is too old for Flutter: {minimum} or newer is needed"
 }

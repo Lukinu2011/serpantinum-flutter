@@ -635,7 +635,11 @@ QuickActionTab {
                 root.main.createError = "";
             }
             onNameChanged: if (root.main) root.main.createError = ""
-            Component.onCompleted: fill()
+            // Already visible when the tab opens on this page: onVisibleChanged is not called.
+            Component.onCompleted: {
+                fill();
+                if (root.main) orgInput.text = root.main.organization;
+            }
 
             Connections {
                 target: root.main
@@ -687,7 +691,7 @@ QuickActionTab {
                         width: parent.width
                         wrapMode: Text.Wrap
                         font.pixelSize: root.s(10)
-                        color: !root.plugin ? "white" : !newPage.orgOk ? root.plugin.theme.red : root.plugin.theme.subtext0
+                        color: !root.plugin ? "white" : newPage.org !== "" && !newPage.orgOk ? root.plugin.theme.red : root.plugin.theme.subtext0
                         text: root.tr("org_help")
                     }
                     Item {

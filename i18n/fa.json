@@ -85,5 +85,6 @@
   "flutter_updating": "در حال به‌روزرسانی Flutter به {version}…",
   "flutter_updated": "Flutter به {version} به‌روزرسانی شد",
   "flutter_failed": "به‌روزرسانی Flutter ناموفق بود",
-  "flutter_changed": "فایل‌های Flutter تغییر کرده‌اند: آن را در ترمینال به‌روزرسانی کنید"
+  "flutter_changed": "فایل‌های Flutter تغییر کرده‌اند: آن را در ترمینال به‌روزرسانی کنید",
+  "tool_outdated": "{tool} {version} برای Flutter خیلی قدیمی است: نسخهٔ {minimum} یا جدیدتر لازم است"
 }

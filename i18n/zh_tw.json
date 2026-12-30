@@ -85,5 +85,6 @@
   "flutter_updating": "正在將 Flutter 更新到 {version}…",
   "flutter_updated": "Flutter 已更新到 {version}",
   "flutter_failed": "Flutter 更新失敗",
-  "flutter_changed": "Flutter 的檔案已被修改：請在終端機中更新"
+  "flutter_changed": "Flutter 的檔案已被修改：請在終端機中更新",
+  "tool_outdated": "{tool} {version} 對 Flutter 來說太舊：需要 {minimum} 或更新版本"
 }

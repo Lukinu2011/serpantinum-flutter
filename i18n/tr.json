@@ -85,5 +85,6 @@
   "flutter_updating": "Flutter {version} sürümüne güncelleniyor…",
   "flutter_updated": "Flutter {version} sürümüne güncellendi",
   "flutter_failed": "Flutter güncellenemedi",
-  "flutter_changed": "Flutter dosyaları değiştirilmiş: terminalde güncelle"
+  "flutter_changed": "Flutter dosyaları değiştirilmiş: terminalde güncelle",
+  "tool_outdated": "{tool} {version} Flutter için çok eski: {minimum} veya daha yeni sürüm gerekli"
 }

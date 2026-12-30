@@ -85,5 +85,6 @@
   "flutter_updating": "Flutter wordt bijgewerkt naar {version}…",
   "flutter_updated": "Flutter bijgewerkt naar {version}",
   "flutter_failed": "Bijwerken van Flutter mislukt",
-  "flutter_changed": "Bestanden van Flutter zijn gewijzigd: werk het bij in een terminal"
+  "flutter_changed": "Bestanden van Flutter zijn gewijzigd: werk het bij in een terminal",
+  "tool_outdated": "{tool} {version} is te oud voor Flutter: versie {minimum} of nieuwer is nodig"
 }

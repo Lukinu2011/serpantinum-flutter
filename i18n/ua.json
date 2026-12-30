@@ -85,5 +85,6 @@
   "flutter_updating": "Оновлення Flutter до {version}…",
   "flutter_updated": "Flutter оновлено до {version}",
   "flutter_failed": "Не вдалося оновити Flutter",
-  "flutter_changed": "Файли Flutter змінено: онови його в терміналі"
+  "flutter_changed": "Файли Flutter змінено: онови його в терміналі",
+  "tool_outdated": "{tool} {version} — застаріла версія для Flutter: потрібна {minimum} або новіша"
 }

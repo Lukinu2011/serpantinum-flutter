@@ -124,6 +124,8 @@ The plugin looks for a new version when the tab opens, at most every six hours, 
 
 If files of Flutter were changed, nothing is updated and the plugin says so. Only its `pubspec.lock` files, which Flutter writes itself, are put back to their original state. If Flutter was installed by a package manager, update it with that instead.
 
+A new version of Flutter can need newer Android tools (Gradle, the Android plugin or Kotlin) than those of a project. The build then fails, and the plugin says which one is too old and which version is needed. Flutter names the file to change in the messages.
+
 ## Good to know
 
 - In the panel, the app runs as a Linux app: the project needs a `linux` folder (`flutter create --platforms=linux .` adds it), and plugins made only for Android or iOS do not work there. **Flash** shows the real thing on the phone.

@@ -85,5 +85,6 @@
   "flutter_updating": "Flutter を {version} に更新中…",
   "flutter_updated": "Flutter を {version} に更新しました",
   "flutter_failed": "Flutter の更新に失敗しました",
-  "flutter_changed": "Flutter のファイルが変更されています。ターミナルで更新してください"
+  "flutter_changed": "Flutter のファイルが変更されています。ターミナルで更新してください",
+  "tool_outdated": "{tool} {version} は Flutter には古すぎます。{minimum} 以降が必要です"
 }

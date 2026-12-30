@@ -85,5 +85,6 @@
   "flutter_updating": "Memperbarui Flutter ke {version}…",
   "flutter_updated": "Flutter diperbarui ke {version}",
   "flutter_failed": "Pembaruan Flutter gagal",
-  "flutter_changed": "Ada file Flutter yang diubah: perbarui lewat terminal"
+  "flutter_changed": "Ada file Flutter yang diubah: perbarui lewat terminal",
+  "tool_outdated": "{tool} {version} terlalu lama untuk Flutter: perlu versi {minimum} atau yang lebih baru"
 }

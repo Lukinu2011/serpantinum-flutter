@@ -85,5 +85,6 @@
   "flutter_updating": "Flutter를 {version}(으)로 업데이트 중…",
   "flutter_updated": "Flutter가 {version}(으)로 업데이트됨",
   "flutter_failed": "Flutter 업데이트 실패",
-  "flutter_changed": "Flutter 파일이 변경되었습니다. 터미널에서 업데이트하세요"
+  "flutter_changed": "Flutter 파일이 변경되었습니다. 터미널에서 업데이트하세요",
+  "tool_outdated": "{tool} {version}은(는) Flutter에 비해 너무 오래되었습니다. {minimum} 이상이 필요합니다"
 }

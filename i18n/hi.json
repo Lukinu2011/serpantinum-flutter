@@ -85,5 +85,6 @@
   "flutter_updating": "Flutter {version} पर अपडेट हो रहा है…",
   "flutter_updated": "Flutter {version} पर अपडेट हो गया",
   "flutter_failed": "Flutter का अपडेट विफल",
-  "flutter_changed": "Flutter की फ़ाइलें बदली गई हैं: इसे टर्मिनल में अपडेट करें"
+  "flutter_changed": "Flutter की फ़ाइलें बदली गई हैं: इसे टर्मिनल में अपडेट करें",
+  "tool_outdated": "{tool} {version} Flutter के लिए बहुत पुराना है: {minimum} या नया संस्करण चाहिए"
 }

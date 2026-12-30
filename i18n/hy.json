@@ -85,5 +85,6 @@
   "flutter_updating": "Flutter-ը թարմացվում է {version} տարբերակի…",
   "flutter_updated": "Flutter-ը թարմացվեց {version} տարբերակի",
   "flutter_failed": "Flutter-ի թարմացումը ձախողվեց",
-  "flutter_changed": "Flutter-ի ֆայլերը փոփոխված են. թարմացրու այն տերմինալում"
+  "flutter_changed": "Flutter-ի ֆայլերը փոփոխված են. թարմացրու այն տերմինալում",
+  "tool_outdated": "{tool} {version}-ը չափազանց հին է Flutter-ի համար. անհրաժեշտ է {minimum} կամ ավելի նոր տարբերակ"
 }
