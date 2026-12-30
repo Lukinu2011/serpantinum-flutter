@@ -63,5 +63,10 @@
   "reloading": "Yenileniyor…",
   "restarting": "Yeniden başlatılıyor…",
   "build_apk": "APK derle",
-  "flash": "Telefona yükle"
+  "flash": "Telefona yükle",
+  "no_window": "Uygulama çalışıyor ama penceresi açılmadı",
+  "flutter_missing": "Flutter yüklü değil",
+  "flutter_missing_text": "Resmî kılavuzla yükleyin. flutter komutu PATH içinde olmalıdır: yükledikten sonra oturumu kapatıp yeniden açın",
+  "install_guide": "Kurulum kılavuzu",
+  "retry": "Tekrar dene"
 }

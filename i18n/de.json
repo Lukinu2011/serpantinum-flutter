@@ -63,5 +63,10 @@
   "reloading": "Wird neu geladen…",
   "restarting": "Wird neu gestartet…",
   "build_apk": "APK bauen",
-  "flash": "Aufs Handy"
+  "flash": "Aufs Handy",
+  "no_window": "Die App läuft, aber ihr Fenster ist nicht erschienen",
+  "flutter_missing": "Flutter ist nicht installiert",
+  "flutter_missing_text": "Installiere es mit der offiziellen Anleitung. Der Befehl flutter muss im PATH sein: Melde dich nach der Installation ab und wieder an",
+  "install_guide": "Installationsanleitung",
+  "retry": "Erneut versuchen"
 }

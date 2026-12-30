@@ -63,5 +63,10 @@
   "reloading": "正在重载…",
   "restarting": "正在重启…",
   "build_apk": "构建 APK",
-  "flash": "安装到手机"
+  "flash": "安装到手机",
+  "no_window": "应用正在运行，但窗口没有出现",
+  "flutter_missing": "未安装 Flutter",
+  "flutter_missing_text": "请按照官方指南安装。flutter 命令必须在 PATH 中：安装后请注销并重新登录",
+  "install_guide": "安装指南",
+  "retry": "重试"
 }

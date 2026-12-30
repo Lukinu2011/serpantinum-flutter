@@ -63,5 +63,10 @@
   "reloading": "リロード中…",
   "restarting": "再起動中…",
   "build_apk": "APK をビルド",
-  "flash": "端末にインストール"
+  "flash": "端末にインストール",
+  "no_window": "アプリは実行中ですが、ウィンドウが表示されませんでした",
+  "flutter_missing": "Flutter がインストールされていません",
+  "flutter_missing_text": "公式ガイドに従ってインストールしてください。flutter コマンドが PATH に必要です。インストール後にログアウトし、再度ログインしてください",
+  "install_guide": "インストールガイド",
+  "retry": "再試行"
 }

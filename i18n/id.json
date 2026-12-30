@@ -63,5 +63,10 @@
   "reloading": "Memuat ulang…",
   "restarting": "Memulai ulang…",
   "build_apk": "Buat APK",
-  "flash": "Pasang ke ponsel"
+  "flash": "Pasang ke ponsel",
+  "no_window": "Aplikasi berjalan, tetapi jendelanya tidak muncul",
+  "flutter_missing": "Flutter belum terpasang",
+  "flutter_missing_text": "Pasang dengan panduan resmi. Perintah flutter harus ada di PATH: keluar lalu masuk lagi setelah pemasangan",
+  "install_guide": "Panduan pemasangan",
+  "retry": "Coba lagi"
 }

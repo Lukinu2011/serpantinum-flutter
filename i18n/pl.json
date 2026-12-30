@@ -63,5 +63,10 @@
   "reloading": "Przeładowywanie…",
   "restarting": "Ponowne uruchamianie…",
   "build_apk": "Zbuduj APK",
-  "flash": "Zainstaluj na telefonie"
+  "flash": "Zainstaluj na telefonie",
+  "no_window": "Aplikacja działa, ale jej okno się nie pojawiło",
+  "flutter_missing": "Flutter nie jest zainstalowany",
+  "flutter_missing_text": "Zainstaluj go według oficjalnego przewodnika. Polecenie flutter musi być w PATH: po instalacji wyloguj się i zaloguj ponownie",
+  "install_guide": "Przewodnik instalacji",
+  "retry": "Spróbuj ponownie"
 }

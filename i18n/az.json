@@ -63,5 +63,10 @@
   "reloading": "Yenilənir…",
   "restarting": "Yenidən başladılır…",
   "build_apk": "APK yığ",
-  "flash": "Telefona quraşdır"
+  "flash": "Telefona quraşdır",
+  "no_window": "Tətbiq işləyir, amma pəncərəsi açılmadı",
+  "flutter_missing": "Flutter quraşdırılmayıb",
+  "flutter_missing_text": "Rəsmi təlimatla quraşdırın. flutter əmri PATH-də olmalıdır: quraşdırdıqdan sonra sessiyadan çıxıb yenidən daxil olun",
+  "install_guide": "Quraşdırma təlimatı",
+  "retry": "Yenidən cəhd et"
 }

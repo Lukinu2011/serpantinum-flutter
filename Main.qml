@@ -74,6 +74,9 @@ PluginMain {
     readonly property string status: tr(statusKey, statusArgs)
     // Shown in place of the app when something failed.
     property var lines: []
+    // Lines that wait to be shown, so that a talkative app does not slow the shell down.
+    property var newLines: []
+    property var newLogLines: []
     // Messages of Flutter, the app, the builds and the installation.
     property var logLines: []
 
@@ -85,7 +88,14 @@ PluginMain {
     readonly property string socket: "serp-flutter-" + Date.now() + "-" + Math.floor(Math.random() * 1e6)
     // Outlives the plugin for a moment, see onUnloading.
     property var compositor: null
-    readonly property var shellSurface: compositor ? compositor.shellSurface : null
+    // The tab lets go of the picture and the pointer before the app is closed:
+    // Qt can crash the shell when they belong to an app that is gone.
+    property bool detached: false
+    readonly property var shellSurface: compositor && !detached ? compositor.shellSurface : null
+    readonly property bool appShown: shellSurface !== null && compositor.shown
+    // The app was started again because its window did not come.
+    property bool retried: false
+    property bool flutterMissing: false
     // False when the plugin is turned off: the tab lets go of the app.
     property bool alive: true
 
@@ -119,7 +129,21 @@ PluginMain {
     }
 
     function addLog(line) {
-        logLines = logLines.concat([line]).slice(-500);
+        newLogLines.push(line);
+        if (!flushTimer.running) flushTimer.start();
+    }
+
+    function flushLines() {
+        flushTimer.stop();
+        if (newLines.length > 0) lines = lines.concat(newLines).slice(-60);
+        if (newLogLines.length > 0) logLines = logLines.concat(newLogLines).slice(-500);
+        newLines = [];
+        newLogLines = [];
+    }
+
+    function clearLines() {
+        newLines = [];
+        lines = [];
     }
 
     // Without colors and spaces at the end.
@@ -214,6 +238,7 @@ PluginMain {
                 return;
             }
             const found = out.split("\n");
+            noteFlutter(found.indexOf("!flutter") < 0);
             missing = found.filter(line => line.startsWith("?")).map(line => line.slice(1));
             const list = found.filter(line => line.startsWith("/")).sort(compareApps);
             if (JSON.stringify(list) !== JSON.stringify(apps)) apps = list;
@@ -237,13 +262,32 @@ PluginMain {
         setStatus(key, args);
     }
 
-    function start() {
+    function noteFlutter(found) {
+        const before = flutterMissing;
+        flutterMissing = !found;
+        if (running) return;
+        if (!found) {
+            fail("no_program", { "name": "flutter" });
+        } else if (before) {
+            failed = false;
+            setStatus("stopped");
+            if (tabShown) Qt.callLater(autoStart);
+        }
+    }
+
+    // again: the same launch goes on, after a change of app or a window that did not come.
+    function start(again) {
         if (running || !scanned) return;
+        if (again !== true) retried = false;
         wanted = true;
         failed = false;
-        lines = [];
+        clearLines();
         if (!allowed) {
             fail("denied");
+            return;
+        }
+        if (flutterMissing) {
+            fail("no_program", { "name": "flutter" });
             return;
         }
         if (app === "") {
@@ -262,10 +306,11 @@ PluginMain {
     }
 
     function autoStart() {
-        if (wanted && folders.length > 0 && plugin.setting("autostart", false) === true) start();
+        if (wanted && !flutterMissing && folders.length > 0 && plugin.setting("autostart", false) === true) start();
     }
 
     function runFlutter() {
+        detached = false;
         flutterJob = plugin.run(["setpriv", "--pdeathsig", "TERM", "--"].concat(script("run", [app, socket])), {
             "input": true,
             "onLine": readLine,
@@ -277,14 +322,17 @@ PluginMain {
 
     function flutterEnded(code) {
         quitTimer.stop();
+        quitDelay.stop();
+        windowTimer.stop();
         flutterJob = null;
         ready = false;
         if (compositor) compositor.forgetApp();
         if (relaunch) {
             relaunch = false;
-            start();
+            start(true);
             return;
         }
+        if (code === 127) flutterMissing = true;
         if (code === 127 || code === -1) fail("no_program", { "name": code === -1 ? "setpriv" : "flutter" });
         else if (!allowed) fail("denied");
         else if (wanted) fail("closed");
@@ -304,8 +352,16 @@ PluginMain {
         quit();
     }
 
-    // "q" lets Flutter close the app. A signal would stop Flutter and leave the app open.
+    // The tab lets go of the app first, see detached.
     function quit() {
+        if (!flutterJob) return;
+        windowTimer.stop();
+        detached = true;
+        quitDelay.restart();
+    }
+
+    // "q" lets Flutter close the app. A signal would stop Flutter and leave the app open.
+    function closeFlutter() {
         if (!flutterJob) return;
         if (ready) {
             flutterJob.write("q");
@@ -322,9 +378,9 @@ PluginMain {
     }
 
     function send(key, text) {
-        if (!ready) return;
+        if (!ready || detached) return;
         failed = false;
-        lines = [];
+        clearLines();
         setStatus(text);
         flutterJob.write(key);
     }
@@ -340,17 +396,38 @@ PluginMain {
     function readLine(raw) {
         const line = clean(raw);
         if (line === "") return;
-        lines = lines.concat([line]).slice(-60);
+        newLines.push(line);
         addLog(line);
         if (/^Flutter run key commands/.test(line)) {
             ready = true;
-            setStatus("running");
+            succeed("running");
+            if (!detached) windowTimer.restart();
         } else if (/^Reloaded /.test(line)) {
-            setStatus("reloaded");
+            succeed("reloaded");
         } else if (/^Restarted application/.test(line)) {
-            setStatus("restarted");
+            succeed("restarted");
         } else if (/Try again after fixing|Hot reload was rejected|(^|: )Error: /.test(line)) {
             fail("error");
+        }
+    }
+
+    function succeed(key) {
+        failed = false;
+        setStatus(key);
+    }
+
+    // Flutter says that the app runs, but its window did not come: one more try, then a message.
+    function checkWindow() {
+        if (!ready || detached || appShown) return;
+        if (!compositor || !compositor.hasOutput) {
+            windowTimer.restart();
+        } else if (retried) {
+            fail("no_window");
+        } else {
+            retried = true;
+            relaunch = true;
+            setStatus("compiling");
+            quit();
         }
     }
 
@@ -362,11 +439,13 @@ PluginMain {
         wanted = true;
         if (flutterJob) {
             setStatus("switching");
+            retried = false;
             relaunch = true;
             quit();
         } else if (!launching) {
+            clearLines();
+            if (flutterMissing) return;
             failed = false;
-            lines = [];
             setStatus("stopped");
             autoStart();
         }
@@ -436,10 +515,14 @@ PluginMain {
 
     function endJob(code, key, args, log, detail) {
         if (code === 127) {
+            flutterMissing = true;
             setBuild("no_program", { "name": "flutter" });
         } else {
             buildFailed = ["build_failed", "flash_failed", "flash_signature"].indexOf(key) >= 0;
-            if (buildFailed) lines = log.slice(-60);
+            if (buildFailed) {
+                clearLines();
+                lines = log.slice(-60);
+            }
             setBuild(key, args);
         }
         plugin.notify(buildStatus, key === "flash_signature" ? tr("flash_signature_text") : buildFailed ? log.slice(-3).join("\n") : detail);
@@ -582,6 +665,7 @@ PluginMain {
         Quickshell.execDetached(script("close-apps", [socket, "wait"]));
     }
 
+    onAppShownChanged: if (appShown && statusKey === "no_window") succeed("running")
     onFoldersChanged: scan()
     onPageChanged: if (page === "builds") measureBuilds()
     onAllowedChanged: {
@@ -633,6 +717,25 @@ PluginMain {
         }
     }
 
+    Timer {
+        id: flushTimer
+        interval: 100
+        onTriggered: root.flushLines()
+    }
+
+    // Time for the tab to draw once without the app.
+    Timer {
+        id: quitDelay
+        interval: 150
+        onTriggered: root.closeFlutter()
+    }
+
+    Timer {
+        id: windowTimer
+        interval: 15000
+        onTriggered: root.checkWindow()
+    }
+
     // Flutter did not close the app in time.
     Timer {
         id: quitTimer
@@ -662,7 +765,10 @@ PluginMain {
         function cancelBuild() { root.cancelBuild(); }
         function flash() { root.flash(); }
         function openBuilds() { root.openBuilds(); }
-        function log(): string { return root.logLines.join("\n"); }
+        function log(): string {
+            root.flushLines();
+            return root.logLines.join("\n");
+        }
         function apps(): string { return root.apps.join("\n"); }
         function select(name: string) { root.selectApp(root.apps.find(path => path === name || root.baseName(path) === name) || ""); }
         function size(width: int, height: int) { root.resizePage(width, height, true); }

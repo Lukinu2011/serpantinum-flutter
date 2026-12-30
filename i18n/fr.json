@@ -63,5 +63,10 @@
   "reloading": "Rechargement…",
   "restarting": "Redémarrage…",
   "build_apk": "Créer l’APK",
-  "flash": "Flasher"
+  "flash": "Flasher",
+  "no_window": "L’app tourne, mais sa fenêtre n’est pas apparue",
+  "flutter_missing": "Flutter n’est pas installé",
+  "flutter_missing_text": "Installe-le avec le guide officiel. La commande flutter doit être dans le PATH : ferme puis rouvre ta session après l’installation",
+  "install_guide": "Guide d’installation",
+  "retry": "Réessayer"
 }

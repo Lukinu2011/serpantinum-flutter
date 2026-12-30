@@ -63,5 +63,10 @@
   "reloading": "Ponovno učitavanje…",
   "restarting": "Ponovno pokretanje…",
   "build_apk": "Izgradi APK",
-  "flash": "Instaliraj na mobitel"
+  "flash": "Instaliraj na mobitel",
+  "no_window": "Aplikacija radi, ali se njezin prozor nije pojavio",
+  "flutter_missing": "Flutter nije instaliran",
+  "flutter_missing_text": "Instaliraj ga prema službenom vodiču. Naredba flutter mora biti u PATH-u: nakon instalacije odjavi se i ponovno prijavi",
+  "install_guide": "Vodič za instalaciju",
+  "retry": "Pokušaj ponovno"
 }

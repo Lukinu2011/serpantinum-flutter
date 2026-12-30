@@ -63,5 +63,10 @@
   "reloading": "Bezig met herladen…",
   "restarting": "Bezig met herstarten…",
   "build_apk": "APK bouwen",
-  "flash": "Op telefoon zetten"
+  "flash": "Op telefoon zetten",
+  "no_window": "De app draait, maar het venster is niet verschenen",
+  "flutter_missing": "Flutter is niet geïnstalleerd",
+  "flutter_missing_text": "Installeer het met de officiële handleiding. De opdracht flutter moet in het PATH staan: log na de installatie uit en weer in",
+  "install_guide": "Installatiehandleiding",
+  "retry": "Opnieuw proberen"
 }

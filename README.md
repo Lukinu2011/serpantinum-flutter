@@ -22,6 +22,8 @@ Run, reload and build your Flutter apps without leaving the desktop, in a quick 
 - `adb`, only for **Flash**
 - `setpriv` and `setsid`, from `util-linux`, already there on most systems
 
+If Flutter is missing, the tab says so and links to the official installation guide. The plugin never installs it by itself.
+
 It asks for two permissions: running programs, to start all of these, and the clipboard, for the **Copy** button of the messages.
 
 ## Install

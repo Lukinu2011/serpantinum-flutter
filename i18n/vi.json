@@ -63,5 +63,10 @@
   "reloading": "Đang tải lại…",
   "restarting": "Đang khởi động lại…",
   "build_apk": "Build APK",
-  "flash": "Cài lên điện thoại"
+  "flash": "Cài lên điện thoại",
+  "no_window": "Ứng dụng đang chạy nhưng cửa sổ không xuất hiện",
+  "flutter_missing": "Chưa cài Flutter",
+  "flutter_missing_text": "Hãy cài theo hướng dẫn chính thức. Lệnh flutter phải có trong PATH: đăng xuất rồi đăng nhập lại sau khi cài",
+  "install_guide": "Hướng dẫn cài đặt",
+  "retry": "Thử lại"
 }

@@ -22,6 +22,8 @@ Lance, recharge et compile tes applications Flutter sans quitter le bureau, dans
 - `adb`, seulement pour **Flash**
 - `setpriv` et `setsid`, de `util-linux`, déjà présents sur la plupart des systèmes
 
+Si Flutter est absent, l'onglet le signale et propose le guide d'installation officiel. Le plugin ne l'installe jamais lui-même.
+
 Il demande deux permissions : exécuter des programmes, pour lancer tout cela, et le presse-papiers, pour le bouton **Copier** des messages.
 
 ## Installer

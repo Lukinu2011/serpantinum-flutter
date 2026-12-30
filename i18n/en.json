@@ -63,5 +63,10 @@
   "reloading": "Reloading…",
   "restarting": "Restarting…",
   "build_apk": "Build APK",
-  "flash": "Flash"
+  "flash": "Flash",
+  "no_window": "The app runs, but its window did not appear",
+  "flutter_missing": "Flutter is not installed",
+  "flutter_missing_text": "Install it with the official guide. The flutter command must be in the PATH: log out and back in after the installation",
+  "install_guide": "Installation guide",
+  "retry": "Try again"
 }

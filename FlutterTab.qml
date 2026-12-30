@@ -312,8 +312,10 @@ QuickActionTab {
                 Loader {
                     active: root.main !== null && root.main.alive
                     // Hidden behind another page, the app must not take the keyboard.
-                    enabled: root.main !== null && root.main.page === ""
-                    visible: enabled
+                    // Closed with the panel, it must let go of the pointer before it is destroyed.
+                    enabled: root.active && root.main !== null && root.main.page === "" && !root.main.detached
+                    // An item that is not drawn would keep the last picture of a closed app.
+                    visible: root.main !== null && (root.main.page === "" || root.main.detached)
                     sourceComponent: ShellSurfaceItem {
                         // Tells the panel that this item takes the keyboard, like a text field.
                         readonly property int cursorPosition: 0
@@ -327,7 +329,7 @@ QuickActionTab {
 
         Rectangle {
             anchors.fill: parent
-            visible: root.main !== null && (root.main.failed || root.main.buildFailed || !root.main.shellSurface)
+            visible: root.main !== null && (root.main.buildFailed || !root.main.appShown)
             color: root.plugin ? root.plugin.theme.base : "transparent"
             radius: root.plugin ? root.plugin.theme.borderRadius : 0
 
@@ -346,6 +348,47 @@ QuickActionTab {
                 anchors.fill: parent
                 // A click closes the messages of a failed build and shows the app again.
                 onClicked: root.main.buildFailed = false
+            }
+        }
+
+        // Nothing works without Flutter: say how to get it.
+        Rectangle {
+            anchors.fill: parent
+            visible: root.main !== null && root.main.flutterMissing && !root.main.running && root.main.page === ""
+            color: root.plugin ? root.plugin.theme.base : "transparent"
+            radius: root.plugin ? root.plugin.theme.borderRadius : 0
+
+            Column {
+                anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: root.s(16) }
+                spacing: root.s(10)
+
+                PluginText {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    font.bold: true
+                    text: root.tr("flutter_missing")
+                }
+                PluginText {
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    color: root.plugin ? root.plugin.theme.subtext0 : "white"
+                    text: root.tr("flutter_missing_text")
+                }
+                PluginButton {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: root.tr("install_guide")
+                    onClicked: {
+                        Qt.openUrlExternally("https://docs.flutter.dev/get-started");
+                        root.main.closeTab();
+                    }
+                }
+                PluginButton {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: root.tr("retry")
+                    onClicked: root.main.scan()
+                }
             }
         }
 
@@ -385,7 +428,10 @@ QuickActionTab {
                     id: clearLog
                     anchors.right: parent.right
                     text: root.tr("clear")
-                    onClicked: root.main.logLines = []
+                    onClicked: {
+                        root.main.flushLines();
+                        root.main.logLines = [];
+                    }
                 }
             }
 

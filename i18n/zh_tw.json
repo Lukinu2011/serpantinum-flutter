@@ -63,5 +63,10 @@
   "reloading": "正在重新載入…",
   "restarting": "正在重新啟動…",
   "build_apk": "建置 APK",
-  "flash": "安裝到手機"
+  "flash": "安裝到手機",
+  "no_window": "應用程式正在執行，但視窗沒有出現",
+  "flutter_missing": "尚未安裝 Flutter",
+  "flutter_missing_text": "請依照官方指南安裝。flutter 指令必須在 PATH 中：安裝後請登出再重新登入",
+  "install_guide": "安裝指南",
+  "retry": "重試"
 }

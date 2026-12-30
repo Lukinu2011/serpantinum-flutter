@@ -63,5 +63,10 @@
   "reloading": "A recarregar…",
   "restarting": "A reiniciar…",
   "build_apk": "Compilar APK",
-  "flash": "Instalar no telemóvel"
+  "flash": "Instalar no telemóvel",
+  "no_window": "A app está em execução, mas a janela não apareceu",
+  "flutter_missing": "O Flutter não está instalado",
+  "flutter_missing_text": "Instala-o com o guia oficial. O comando flutter tem de estar no PATH: termina a sessão e volta a entrar depois da instalação",
+  "install_guide": "Guia de instalação",
+  "retry": "Tentar de novo"
 }
