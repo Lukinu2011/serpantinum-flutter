@@ -7,6 +7,7 @@ Lance, recharge et compile tes applications Flutter sans quitter le bureau, dans
 ![Flutter](preview.png)
 
 - L'app tourne dans le panneau, à la taille d'un téléphone, d'une tablette ou d'un ordinateur
+- Création d'une nouvelle app à partir d'un nom
 - Rechargement et redémarrage en un clic, avec les messages de l'app à portée de main
 - Trouve les projets dans tes dossiers et regroupe leurs versions
 - Crée l'APK, l'installe sur ton téléphone en USB et l'ouvre
@@ -90,6 +91,7 @@ Les versions d'une même application sont réunies, même si elles sont dans des
 | **Flasher** | Installe l'app sur le téléphone branché en USB et l'ouvre. L'APK est d'abord créé s'il manque ou si le code a changé |
 | Terminal | Affiche les messages de Flutter, de l'app et des builds |
 | Dossier | Gère les dossiers et le raccourci clavier |
+| Plus | Crée une nouvelle app, voir plus bas |
 | Dossier ouvert | Ouvre le dossier des APK dans ski, ou dans le gestionnaire de fichiers par défaut |
 | Balai | Affiche la place prise par les builds et les nettoie, en deux clics. Flutter les recrée au besoin ; les APK sont conservés |
 
@@ -98,6 +100,10 @@ Pour changer la taille de la page, choisis un format, saisis la largeur et la ha
 L'app continue de tourner quand tu fermes l'onglet. Une seule app tourne à la fois : en lancer une ferme les autres.
 
 Pour **Flasher**, active le débogage USB dans les options pour développeurs du téléphone, branche-le en USB et accepte le message sur son écran. Si l'app du téléphone est signée avec une autre clé de débogage de ton ordinateur, c'est cette clé qui sert. Si elle est signée avec une clé inconnue, Android refuse la mise à jour : rien n'est désinstallé à ta place.
+
+### Nouvelle app
+
+Le bouton plus demande un nom et une organisation, puis lance `flutter create` pour Android et Linux dans un nouveau dossier, `app_<nom>_v1`, placé dans l'un de tes dossiers. Un dossier existant n'est jamais modifié. L'organisation et le nom forment l'identifiant Android, par exemple `com.example.notes` : Google Play refuse `com.example`, change-le donc si tu veux publier l'app. La nouvelle app s'ajoute à la liste, et l'app choisie reste la même.
 
 ## Bon à savoir
 
@@ -128,10 +134,11 @@ Elles s'écrivent toutes `serpantinum plugin ipc lukinu.flutter <commande>` :
 | `reload`, `restart` | Recharge ou redémarre l'app |
 | `build`, `cancelBuild` | Crée l'APK, ou l'annule |
 | `flash` | Installe l'app sur le téléphone |
+| `create <nom> <organisation>` | Crée une app dans le premier dossier |
 | `openBuilds` | Ouvre le dossier des APK |
 | `log` | Affiche les messages |
 | `folders` | Liste les dossiers parcourus |
-| `showPage <page>` | Ouvre l'onglet sur `folders`, `log`, `builds` ou `app` |
+| `showPage <page>` | Ouvre l'onglet sur `folders`, `log`, `builds`, `new` ou `app` |
 | `pickFolders` | Ouvre le sélecteur de dossiers |
 | `addFolder <dossier>`, `removeFolder <dossier>` | Ajoute ou retire un dossier |
 | `apps` | Liste les projets trouvés |

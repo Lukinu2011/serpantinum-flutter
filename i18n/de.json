@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter ist nicht installiert",
   "flutter_missing_text": "Installiere es mit der offiziellen Anleitung. Der Befehl flutter muss im PATH sein: Melde dich nach der Installation ab und wieder an",
   "install_guide": "Installationsanleitung",
-  "retry": "Erneut versuchen"
+  "retry": "Erneut versuchen",
+  "new_app": "Neue App",
+  "app_name": "Name der App",
+  "app_name_help": "Kleinbuchstaben, Ziffern und _, mit einem Buchstaben am Anfang",
+  "org": "Organisation",
+  "org_help": "Zum Beispiel com.example. Google Play lehnt com.example ab",
+  "create": "Erstellen",
+  "creating": "{app} wird erstellt…",
+  "created": "{app} zur Liste hinzugefügt",
+  "create_failed": "{app} konnte nicht erstellt werden",
+  "create_exists": "{folder} existiert bereits"
 }

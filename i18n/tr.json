@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter yüklü değil",
   "flutter_missing_text": "Resmî kılavuzla yükleyin. flutter komutu PATH içinde olmalıdır: yükledikten sonra oturumu kapatıp yeniden açın",
   "install_guide": "Kurulum kılavuzu",
-  "retry": "Tekrar dene"
+  "retry": "Tekrar dene",
+  "new_app": "Yeni uygulama",
+  "app_name": "Uygulamanın adı",
+  "app_name_help": "Türkçe karakter içermeyen küçük harfler, rakamlar ve _, harfle başlamalı",
+  "org": "Kuruluş",
+  "org_help": "Örneğin com.example. Google Play com.example değerini kabul etmez",
+  "create": "Oluştur",
+  "creating": "{app} oluşturuluyor…",
+  "created": "{app} listeye eklendi",
+  "create_failed": "{app} oluşturulamadı",
+  "create_exists": "{folder} zaten var"
 }

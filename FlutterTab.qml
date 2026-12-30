@@ -209,6 +209,11 @@ QuickActionTab {
                 icon: root.main && root.main.page === "folders" ? "󰅖" : "󰉋"
                 onClicked: root.showPage("folders")
             }
+            PluginIconButton {
+                accentColor: root.plugin.theme.surface1
+                icon: root.main && root.main.page === "new" ? "󰅖" : "󰐕"
+                onClicked: root.showPage("new")
+            }
         }
 
         Flow {
@@ -560,6 +565,123 @@ QuickActionTab {
                         opacity: enabled ? 1 : 0.4
                         text: buildsPage.pending === buildRow.modelData ? root.tr("confirm") : root.tr("clear")
                         onClicked: buildsPage.ask(buildRow.modelData)
+                    }
+                }
+            }
+        }
+
+        // Form of a new project.
+        Rectangle {
+            id: newPage
+            readonly property var parents: root.main ? root.main.parents : []
+            readonly property string folder: parents[Math.max(0, parentList.currentIndex)] || ""
+            readonly property string name: nameInput.text.trim()
+            readonly property string org: orgInput.text.trim()
+            readonly property bool nameOk: root.main !== null && root.main.validName(name)
+            readonly property bool orgOk: root.main !== null && root.main.validOrganization(org)
+
+            function create() {
+                if (root.main.canCreate(folder, name, org)) root.unfocusInputs();
+                root.main.createApp(folder, name, org);
+            }
+
+            anchors.fill: parent
+            visible: root.main !== null && root.main.page === "new"
+            color: root.plugin ? root.plugin.theme.base : "transparent"
+            radius: root.plugin ? root.plugin.theme.borderRadius : 0
+            onVisibleChanged: {
+                if (!visible) return;
+                nameInput.text = "";
+                orgInput.text = root.main.organization;
+                root.main.createError = "";
+            }
+            onNameChanged: if (root.main) root.main.createError = ""
+            onParentsChanged: if (parentList.currentIndex >= parents.length) parentList.currentIndex = 0
+
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                acceptedButtons: Qt.AllButtons
+                onClicked: root.unfocusInputs()
+                onWheel: wheel => wheel.accepted = true
+            }
+
+            Column {
+                anchors { top: parent.top; left: parent.left; right: parent.right; margins: root.s(10) }
+                spacing: root.s(8)
+
+                PluginText {
+                    text: root.tr("new_app")
+                    font.bold: true
+                }
+                PluginText {
+                    visible: newPage.parents.length === 0
+                    width: parent.width
+                    wrapMode: Text.Wrap
+                    text: root.tr("no_folder_help")
+                }
+                Column {
+                    z: 1
+                    visible: newPage.parents.length > 0
+                    width: parent.width
+                    spacing: root.s(8)
+
+                    PluginDropdown {
+                        id: parentList
+                        z: 2
+                        visible: newPage.parents.length > 1
+                        width: parent.width
+                        options: newPage.parents.map(path => root.main.shortPath(path))
+                        currentIndex: 0
+                        boundsItem: root
+                        onValueChanged: index => currentIndex = index
+                    }
+                    PluginInput {
+                        id: nameInput
+                        width: parent.width
+                        placeholderText: root.tr("app_name")
+                        onAccepted: newPage.create()
+                    }
+                    PluginText {
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        font.pixelSize: root.s(10)
+                        color: !root.plugin ? "white" : newPage.name !== "" && !newPage.nameOk ? root.plugin.theme.red : root.plugin.theme.subtext0
+                        text: root.tr("app_name_help")
+                    }
+                    PluginInput {
+                        id: orgInput
+                        width: parent.width
+                        placeholderText: root.tr("org")
+                        onAccepted: newPage.create()
+                    }
+                    PluginText {
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        font.pixelSize: root.s(10)
+                        color: !root.plugin ? "white" : !newPage.orgOk ? root.plugin.theme.red : root.plugin.theme.subtext0
+                        text: root.tr("org_help")
+                    }
+                    PluginText {
+                        width: parent.width
+                        elide: Text.ElideMiddle
+                        textFormat: Text.PlainText
+                        visible: newPage.nameOk
+                        text: root.main ? root.main.shortPath(newPage.folder) + "/app_" + newPage.name + "_v1" : ""
+                    }
+                    PluginButton {
+                        text: root.main && root.main.creating ? root.tr("creating", { "app": newPage.name }) : root.tr("create")
+                        enabled: root.main !== null && root.main.canCreate(newPage.folder, newPage.name, newPage.org)
+                        opacity: enabled ? 1 : 0.4
+                        onClicked: newPage.create()
+                    }
+                    PluginText {
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        textFormat: Text.PlainText
+                        visible: text !== ""
+                        color: root.plugin ? root.plugin.theme.red : "white"
+                        text: root.main ? root.main.createError : ""
                     }
                 }
             }

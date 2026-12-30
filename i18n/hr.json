@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter nije instaliran",
   "flutter_missing_text": "Instaliraj ga prema službenom vodiču. Naredba flutter mora biti u PATH-u: nakon instalacije odjavi se i ponovno prijavi",
   "install_guide": "Vodič za instalaciju",
-  "retry": "Pokušaj ponovno"
+  "retry": "Pokušaj ponovno",
+  "new_app": "Nova aplikacija",
+  "app_name": "Naziv aplikacije",
+  "app_name_help": "Mala slova bez kvačica, brojke i _, s početnim slovom",
+  "org": "Organizacija",
+  "org_help": "Na primjer com.example. Google Play odbija com.example",
+  "create": "Stvori",
+  "creating": "Stvaranje {app}…",
+  "created": "{app} dodana na popis",
+  "create_failed": "Stvaranje {app} nije uspjelo",
+  "create_exists": "{folder} već postoji"
 }

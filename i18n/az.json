@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter quraşdırılmayıb",
   "flutter_missing_text": "Rəsmi təlimatla quraşdırın. flutter əmri PATH-də olmalıdır: quraşdırdıqdan sonra sessiyadan çıxıb yenidən daxil olun",
   "install_guide": "Quraşdırma təlimatı",
-  "retry": "Yenidən cəhd et"
+  "retry": "Yenidən cəhd et",
+  "new_app": "Yeni tətbiq",
+  "app_name": "Tətbiqin adı",
+  "app_name_help": "Kiçik latın hərfləri, rəqəmlər və _, hərflə başlamalıdır",
+  "org": "Təşkilat",
+  "org_help": "Məsələn, com.example. Google Play com.example-i qəbul etmir",
+  "create": "Yarat",
+  "creating": "{app} yaradılır…",
+  "created": "{app} siyahıya əlavə edildi",
+  "create_failed": "{app} yaradıla bilmədi",
+  "create_exists": "{folder} artıq mövcuddur"
 }

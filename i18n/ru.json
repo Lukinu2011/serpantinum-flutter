@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter не установлен",
   "flutter_missing_text": "Установите его по официальному руководству. Команда flutter должна быть в PATH: после установки выйдите из сеанса и войдите снова",
   "install_guide": "Руководство по установке",
-  "retry": "Повторить"
+  "retry": "Повторить",
+  "new_app": "Новое приложение",
+  "app_name": "Имя приложения",
+  "app_name_help": "Строчные латинские буквы, цифры и _, первой идёт буква",
+  "org": "Организация",
+  "org_help": "Например, com.example. Google Play не принимает com.example",
+  "create": "Создать",
+  "creating": "Создание {app}…",
+  "created": "{app} добавлено в список",
+  "create_failed": "Не удалось создать {app}",
+  "create_exists": "{folder} уже существует"
 }

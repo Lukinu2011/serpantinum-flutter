@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter is niet geïnstalleerd",
   "flutter_missing_text": "Installeer het met de officiële handleiding. De opdracht flutter moet in het PATH staan: log na de installatie uit en weer in",
   "install_guide": "Installatiehandleiding",
-  "retry": "Opnieuw proberen"
+  "retry": "Opnieuw proberen",
+  "new_app": "Nieuwe app",
+  "app_name": "Naam van de app",
+  "app_name_help": "Kleine letters, cijfers en _, beginnend met een letter",
+  "org": "Organisatie",
+  "org_help": "Bijvoorbeeld com.example. Google Play weigert com.example",
+  "create": "Maken",
+  "creating": "{app} maken…",
+  "created": "{app} aan de lijst toegevoegd",
+  "create_failed": "Maken van {app} mislukt",
+  "create_exists": "{folder} bestaat al"
 }

@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter がインストールされていません",
   "flutter_missing_text": "公式ガイドに従ってインストールしてください。flutter コマンドが PATH に必要です。インストール後にログアウトし、再度ログインしてください",
   "install_guide": "インストールガイド",
-  "retry": "再試行"
+  "retry": "再試行",
+  "new_app": "新しいアプリ",
+  "app_name": "アプリ名",
+  "app_name_help": "英小文字、数字、_ のみ。先頭は英字",
+  "org": "組織",
+  "org_help": "例: com.example。Google Play では com.example は使えません",
+  "create": "作成",
+  "creating": "{app} を作成中…",
+  "created": "{app} を一覧に追加しました",
+  "create_failed": "{app} の作成に失敗しました",
+  "create_exists": "{folder} は既に存在します"
 }

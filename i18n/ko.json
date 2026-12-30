@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter가 설치되어 있지 않습니다",
   "flutter_missing_text": "공식 가이드에 따라 설치하세요. flutter 명령이 PATH에 있어야 합니다. 설치 후 로그아웃했다가 다시 로그인하세요",
   "install_guide": "설치 가이드",
-  "retry": "다시 시도"
+  "retry": "다시 시도",
+  "new_app": "새 앱",
+  "app_name": "앱 이름",
+  "app_name_help": "영문 소문자, 숫자, _만 사용하며 영문자로 시작",
+  "org": "조직",
+  "org_help": "예: com.example. Google Play는 com.example을 거부합니다",
+  "create": "만들기",
+  "creating": "{app} 만드는 중…",
+  "created": "{app}이(가) 목록에 추가됨",
+  "create_failed": "{app} 만들기 실패",
+  "create_exists": "{folder}이(가) 이미 있습니다"
 }

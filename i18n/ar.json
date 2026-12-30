@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter غير مثبّت",
   "flutter_missing_text": "ثبّته باتباع الدليل الرسمي. يجب أن يكون الأمر flutter في PATH: سجّل الخروج ثم الدخول بعد التثبيت",
   "install_guide": "دليل التثبيت",
-  "retry": "إعادة المحاولة"
+  "retry": "إعادة المحاولة",
+  "new_app": "تطبيق جديد",
+  "app_name": "اسم التطبيق",
+  "app_name_help": "أحرف لاتينية صغيرة وأرقام و _، ويبدأ بحرف",
+  "org": "المؤسسة",
+  "org_help": "مثل com.example. يرفض Google Play القيمة com.example",
+  "create": "إنشاء",
+  "creating": "جارٍ إنشاء {app}…",
+  "created": "أُضيف {app} إلى القائمة",
+  "create_failed": "فشل إنشاء {app}",
+  "create_exists": "{folder} موجود بالفعل"
 }

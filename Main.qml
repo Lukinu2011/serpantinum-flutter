@@ -56,7 +56,7 @@ PluginMain {
         shownTabs = shown ? others.concat([tab]) : others;
     }
 
-    // Page shown instead of the app: "folders", "log", "builds", or empty.
+    // Page shown instead of the app: "folders", "log", "builds", "new", or empty.
     property string page: ""
 
     // The app that runs.
@@ -110,6 +110,14 @@ PluginMain {
     property string buildKey: ""
     property var buildArgs: ({})
     readonly property string buildStatus: buildKey === "" ? "" : tr(buildKey, buildArgs)
+    // Creation of a new project.
+    property var createJob: null
+    readonly property bool creating: createJob !== null
+    // Why the last creation was refused, shown in its form.
+    property string createError: ""
+    readonly property string organization: String(plugin ? plugin.setting("org", "com.example") : "")
+    // Folders where a new project can go.
+    readonly property var parents: folders.filter(folder => missing.indexOf(folder) < 0)
     // Size in KiB of the build folder of each project.
     property var buildSizes: ({})
 
@@ -477,7 +485,7 @@ PluginMain {
     }
 
     function build() {
-        if (app === "" || building || flashing) return;
+        if (app === "" || building || flashing || creating) return;
         flashAfterBuild = false;
         startBuild(app);
     }
@@ -538,7 +546,7 @@ PluginMain {
 
     // Installs the app on the phone, after a build if the code has changed.
     function flash() {
-        if (app === "" || building || flashing) return;
+        if (app === "" || building || flashing || creating) return;
         startFlash(app, false);
     }
 
@@ -574,6 +582,57 @@ PluginMain {
         });
         if (flashJob) setBuild("flash_search");
         else setBuild("denied");
+    }
+
+    // ---- New project
+
+    function validName(name) {
+        return /^[a-z][a-z0-9_]*$/.test(name);
+    }
+
+    function validOrganization(org) {
+        return /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(org);
+    }
+
+    function canCreate(parent, name, org) {
+        return allowed && !flutterMissing && !creating && !building && !flashing
+            && parents.indexOf(parent) >= 0 && validName(name) && validOrganization(org);
+    }
+
+    // The new project joins the list, the selected app stays the same.
+    function createApp(parent, name, org) {
+        if (!canCreate(parent, name, org)) return;
+        const folder = "app_" + name + "_v1";
+        const log = [];
+        const read = raw => {
+            const line = clean(raw);
+            if (line === "") return;
+            log.push(line);
+            addLog(line);
+        };
+        createError = "";
+        buildFailed = false;
+        // Its own process group, stopped as a whole by the script.
+        createJob = plugin.run(["setpriv", "--pdeathsig", "TERM", "--", "setsid"].concat(script("create", [parent, name, org])), {
+            "onLine": read,
+            "onErrorLine": read,
+            "onExit": code => {
+                createJob = null;
+                if (code === 0) {
+                    plugin.setSetting("org", org);
+                    setBuild("created", { "app": folder });
+                    if (page === "new") page = "";
+                    scan();
+                    return;
+                }
+                if (code === 127) noteFlutter(false);
+                setBuild("create_failed", { "app": folder });
+                createError = code === 127 ? tr("no_program", { "name": "flutter" })
+                    : code === 21 ? tr("create_exists", { "folder": shortPath(parent) + "/" + folder })
+                    : log.slice(-3).join("\n") || buildStatus;
+            }
+        });
+        setBuild(createJob ? "creating" : "denied", { "app": folder });
     }
 
     function openBuilds() {
@@ -689,7 +748,7 @@ PluginMain {
     onUnloading: {
         alive = false;
         if (running) closeOwnApp();
-        for (const job of [flutterJob, buildJob, flashJob]) if (job) job.stop();
+        for (const job of [flutterJob, buildJob, flashJob, createJob]) if (job) job.stop();
         // The renderer of the shell can still hold the last picture of the app:
         // destroying the compositor right now would crash the shell.
         if (compositor) {
@@ -748,7 +807,7 @@ PluginMain {
         function open(): string { return root.openTab(); }
         function close(): string { return root.closeTab(); }
         function showPage(name: string): string {
-            root.page = ["folders", "log", "builds"].indexOf(name) >= 0 ? name : "";
+            root.page = ["folders", "log", "builds", "new"].indexOf(name) >= 0 ? name : "";
             return root.openTab();
         }
         function folders(): string { return root.folders.join("\n"); }
@@ -764,6 +823,7 @@ PluginMain {
         function build() { root.build(); }
         function cancelBuild() { root.cancelBuild(); }
         function flash() { root.flash(); }
+        function create(name: string, org: string) { root.createApp(root.parents[0] || "", name, org || root.organization); }
         function openBuilds() { root.openBuilds(); }
         function log(): string {
             root.flushLines();

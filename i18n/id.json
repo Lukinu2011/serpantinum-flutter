@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter belum terpasang",
   "flutter_missing_text": "Pasang dengan panduan resmi. Perintah flutter harus ada di PATH: keluar lalu masuk lagi setelah pemasangan",
   "install_guide": "Panduan pemasangan",
-  "retry": "Coba lagi"
+  "retry": "Coba lagi",
+  "new_app": "Aplikasi baru",
+  "app_name": "Nama aplikasi",
+  "app_name_help": "Huruf kecil, angka, dan _, diawali huruf",
+  "org": "Organisasi",
+  "org_help": "Misalnya com.example. Google Play menolak com.example",
+  "create": "Buat",
+  "creating": "Membuat {app}…",
+  "created": "{app} ditambahkan ke daftar",
+  "create_failed": "Gagal membuat {app}",
+  "create_exists": "{folder} sudah ada"
 }

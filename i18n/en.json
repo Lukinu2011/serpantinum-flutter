@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter is not installed",
   "flutter_missing_text": "Install it with the official guide. The flutter command must be in the PATH: log out and back in after the installation",
   "install_guide": "Installation guide",
-  "retry": "Try again"
+  "retry": "Try again",
+  "new_app": "New app",
+  "app_name": "Name of the app",
+  "app_name_help": "Lowercase letters, digits and _, starting with a letter",
+  "org": "Organization",
+  "org_help": "For example com.example. Google Play refuses com.example",
+  "create": "Create",
+  "creating": "Creating {app}…",
+  "created": "{app} added to the list",
+  "create_failed": "Creation of {app} failed",
+  "create_exists": "{folder} already exists"
 }

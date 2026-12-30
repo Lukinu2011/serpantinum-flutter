@@ -7,6 +7,7 @@ Run, reload and build your Flutter apps without leaving the desktop, in a quick 
 ![Flutter](preview.png)
 
 - The app runs inside the panel, at the size of a phone, a tablet or a computer
+- Creates a new app from a name
 - Reload and restart in one click, with the messages of the app at hand
 - Finds the projects in your folders and groups their versions
 - Builds the APK, installs it on your phone over USB and opens it
@@ -90,6 +91,7 @@ The versions of an app are grouped, even when they are in different folders. If 
 | **Flash** | Installs the app on the phone connected by USB and opens it. The APK is built first if it is missing or if the code has changed |
 | Terminal | Shows the messages of Flutter, the app and the builds |
 | Folder | Manages the folders and the keyboard shortcut |
+| Plus | Creates a new app, see below |
 | Open folder | Opens the folder of the APKs in ski, or in the default file manager |
 | Broom | Shows the space used by the builds and cleans them, in two clicks. Flutter creates them again when needed; the APKs are kept |
 
@@ -98,6 +100,10 @@ To change the size of the page, choose a format, type the width and the height, 
 The app keeps running when you close the tab. Only one app runs at a time: starting one closes the others.
 
 For **Flash**, turn on USB debugging in the developer options of the phone, connect it by USB, and accept the message on its screen. If the phone has the app signed with another debug key of your computer, that key is used. If it is signed with any other key, Android refuses the update: nothing is uninstalled for you.
+
+### New app
+
+The plus button asks for a name and an organization, then runs `flutter create` for Android and Linux in a new folder, `app_<name>_v1`, inside one of your folders. An existing folder is never changed. The organization and the name make the Android identifier, for example `com.example.notes`: Google Play refuses `com.example`, so change it if you want to publish the app. The new app joins the list, and the selected one stays the same.
 
 ## Good to know
 
@@ -128,10 +134,11 @@ They are all written `serpantinum plugin ipc lukinu.flutter <command>`:
 | `reload`, `restart` | Reloads or restarts the app |
 | `build`, `cancelBuild` | Creates the APK, or cancels it |
 | `flash` | Installs the app on the phone |
+| `create <name> <organization>` | Creates an app in the first folder |
 | `openBuilds` | Opens the folder of the APKs |
 | `log` | Prints the messages |
 | `folders` | Lists the folders searched |
-| `showPage <page>` | Opens the tab on `folders`, `log`, `builds`, or `app` |
+| `showPage <page>` | Opens the tab on `folders`, `log`, `builds`, `new`, or `app` |
 | `pickFolders` | Opens the folder picker |
 | `addFolder <folder>`, `removeFolder <folder>` | Adds or removes a folder |
 | `apps` | Lists the projects found |

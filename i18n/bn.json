@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter ইনস্টল করা নেই",
   "flutter_missing_text": "অফিসিয়াল গাইড দেখে ইনস্টল করুন। flutter কমান্ডটি PATH-এ থাকতে হবে: ইনস্টলের পর লগ আউট করে আবার লগ ইন করুন",
   "install_guide": "ইনস্টল গাইড",
-  "retry": "আবার চেষ্টা"
+  "retry": "আবার চেষ্টা",
+  "new_app": "নতুন অ্যাপ",
+  "app_name": "অ্যাপের নাম",
+  "app_name_help": "ছোট হাতের ল্যাটিন অক্ষর, সংখ্যা ও _, শুরুতে অক্ষর",
+  "org": "সংস্থা",
+  "org_help": "যেমন com.example। Google Play com.example গ্রহণ করে না",
+  "create": "তৈরি করুন",
+  "creating": "{app} তৈরি হচ্ছে…",
+  "created": "{app} তালিকায় যোগ হয়েছে",
+  "create_failed": "{app} তৈরি করা যায়নি",
+  "create_exists": "{folder} আগে থেকেই আছে"
 }

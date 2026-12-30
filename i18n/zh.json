@@ -68,5 +68,15 @@
   "flutter_missing": "未安装 Flutter",
   "flutter_missing_text": "请按照官方指南安装。flutter 命令必须在 PATH 中：安装后请注销并重新登录",
   "install_guide": "安装指南",
-  "retry": "重试"
+  "retry": "重试",
+  "new_app": "新建应用",
+  "app_name": "应用名称",
+  "app_name_help": "仅限小写字母、数字和 _，以字母开头",
+  "org": "组织",
+  "org_help": "例如 com.example。Google Play 不接受 com.example",
+  "create": "创建",
+  "creating": "正在创建 {app}…",
+  "created": "{app} 已添加到列表",
+  "create_failed": "创建 {app} 失败",
+  "create_exists": "{folder} 已存在"
 }

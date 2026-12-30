@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter نصب نیست",
   "flutter_missing_text": "آن را با راهنمای رسمی نصب کنید. فرمان flutter باید در PATH باشد: پس از نصب از نشست خارج و دوباره وارد شوید",
   "install_guide": "راهنمای نصب",
-  "retry": "تلاش دوباره"
+  "retry": "تلاش دوباره",
+  "new_app": "برنامهٔ جدید",
+  "app_name": "نام برنامه",
+  "app_name_help": "حروف کوچک لاتین، رقم و _، با شروع از یک حرف",
+  "org": "سازمان",
+  "org_help": "برای نمونه com.example. گوگل پلی com.example را نمی‌پذیرد",
+  "create": "ایجاد",
+  "creating": "در حال ایجاد {app}…",
+  "created": "{app} به فهرست افزوده شد",
+  "create_failed": "ایجاد {app} ناموفق بود",
+  "create_exists": "{folder} از قبل وجود دارد"
 }

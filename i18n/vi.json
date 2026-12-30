@@ -68,5 +68,15 @@
   "flutter_missing": "Chưa cài Flutter",
   "flutter_missing_text": "Hãy cài theo hướng dẫn chính thức. Lệnh flutter phải có trong PATH: đăng xuất rồi đăng nhập lại sau khi cài",
   "install_guide": "Hướng dẫn cài đặt",
-  "retry": "Thử lại"
+  "retry": "Thử lại",
+  "new_app": "Ứng dụng mới",
+  "app_name": "Tên ứng dụng",
+  "app_name_help": "Chữ thường không dấu, chữ số và _, bắt đầu bằng chữ cái",
+  "org": "Tổ chức",
+  "org_help": "Ví dụ com.example. Google Play từ chối com.example",
+  "create": "Tạo",
+  "creating": "Đang tạo {app}…",
+  "created": "Đã thêm {app} vào danh sách",
+  "create_failed": "Không tạo được {app}",
+  "create_exists": "{folder} đã tồn tại"
 }

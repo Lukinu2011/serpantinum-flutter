@@ -68,5 +68,15 @@
   "flutter_missing": "Flutter није инсталиран",
   "flutter_missing_text": "Инсталирај га према званичном водичу. Команда flutter мора бити у PATH-у: после инсталације се одјави и поново пријави",
   "install_guide": "Водич за инсталацију",
-  "retry": "Покушај поново"
+  "retry": "Покушај поново",
+  "new_app": "Нова апликација",
+  "app_name": "Назив апликације",
+  "app_name_help": "Мала латинична слова, цифре и _, са словом на почетку",
+  "org": "Организација",
+  "org_help": "На пример com.example. Google Play одбија com.example",
+  "create": "Направи",
+  "creating": "Прављење {app}…",
+  "created": "{app} је додата на списак",
+  "create_failed": "Прављење {app} није успело",
+  "create_exists": "{folder} већ постоји"
 }
