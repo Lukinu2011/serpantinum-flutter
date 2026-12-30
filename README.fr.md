@@ -95,7 +95,7 @@ Pour changer la taille de la page, choisis un format, saisis la largeur et la ha
 
 L'app continue de tourner quand tu fermes l'onglet. Une seule app tourne à la fois : en lancer une ferme les autres.
 
-Pour **Flash**, active le débogage USB dans les options pour développeurs du téléphone, branche-le en USB et accepte le message sur son écran.
+Pour **Flash**, active le débogage USB dans les options pour développeurs du téléphone, branche-le en USB et accepte le message sur son écran. Si l'app du téléphone est signée avec une autre clé de débogage de ton ordinateur, c'est cette clé qui sert. Si elle est signée avec une clé inconnue, Android refuse la mise à jour : rien n'est désinstallé à ta place.
 
 ## Bon à savoir
 

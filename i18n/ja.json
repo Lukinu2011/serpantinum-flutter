@@ -55,5 +55,7 @@
   "no_builds": "削除するビルドはありません",
   "set_autostart": "タブを開いたときにアプリを実行",
   "set_autostart_text": "オフの場合は「実行」ボタンで起動します",
-  "no_program": "{name} がインストールされていません"
+  "no_program": "{name} がインストールされていません",
+  "flash_signature": "スマホの {app} は別のキーで署名されています",
+  "flash_signature_text": "Android は置き換えを拒否します。先にスマホからアンインストールしてください。スマホ内のデータは削除されます"
 }

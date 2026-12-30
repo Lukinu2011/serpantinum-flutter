@@ -55,5 +55,7 @@
   "no_builds": "沒有可清理的建置",
   "set_autostart": "開啟分頁時執行應用程式",
   "set_autostart_text": "關閉時，用「執行」按鈕啟動應用程式",
-  "no_program": "未安裝 {name}"
+  "no_program": "未安裝 {name}",
+  "flash_signature": "手機上的 {app} 使用了其他金鑰簽署",
+  "flash_signature_text": "Android 拒絕取代。請先從手機解除安裝：這會刪除手機上的應用程式資料"
 }

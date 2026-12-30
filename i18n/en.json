@@ -55,5 +55,7 @@
   "no_builds": "No build to clean",
   "set_autostart": "Run the app when the tab opens",
   "set_autostart_text": "When off, the app starts with the Run button",
-  "no_program": "{name} is not installed"
+  "no_program": "{name} is not installed",
+  "flash_signature": "{app} on the phone is signed with another key",
+  "flash_signature_text": "Android refuses to replace it. Uninstall it from the phone first: this deletes its data there"
 }

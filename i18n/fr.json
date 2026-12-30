@@ -55,5 +55,7 @@
   "no_builds": "Aucun build à nettoyer",
   "set_autostart": "Lancer l’app à l’ouverture de l’onglet",
   "set_autostart_text": "Sinon, l’app démarre avec le bouton Lancer",
-  "no_program": "{name} n’est pas installé"
+  "no_program": "{name} n’est pas installé",
+  "flash_signature": "{app} est signé avec une autre clé sur le téléphone",
+  "flash_signature_text": "Android refuse de le remplacer. Désinstalle-le d’abord du téléphone : cela y efface ses données"
 }

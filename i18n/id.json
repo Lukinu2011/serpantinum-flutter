@@ -55,5 +55,7 @@
   "no_builds": "Tidak ada build untuk dibersihkan",
   "set_autostart": "Jalankan aplikasi saat tab dibuka",
   "set_autostart_text": "Jika nonaktif, aplikasi dimulai dengan tombol Jalankan",
-  "no_program": "{name} belum terpasang"
+  "no_program": "{name} belum terpasang",
+  "flash_signature": "{app} di ponsel ditandatangani dengan kunci lain",
+  "flash_signature_text": "Android menolak menggantinya. Copot dulu dari ponsel: ini menghapus datanya di sana"
 }

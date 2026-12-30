@@ -55,5 +55,7 @@
   "no_builds": "Nema gradnji za čišćenje",
   "set_autostart": "Pokreni aplikaciju pri otvaranju kartice",
   "set_autostart_text": "Inače se aplikacija pokreće gumbom Pokreni",
-  "no_program": "{name} nije instaliran"
+  "no_program": "{name} nije instaliran",
+  "flash_signature": "{app} na telefonu potpisana je drugim ključem",
+  "flash_signature_text": "Android je odbija zamijeniti. Najprije je deinstalirajte s telefona: to ondje briše njezine podatke"
 }

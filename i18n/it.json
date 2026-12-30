@@ -55,5 +55,7 @@
   "no_builds": "Nessuna build da pulire",
   "set_autostart": "Avvia l’app all’apertura della scheda",
   "set_autostart_text": "Altrimenti l’app parte con il pulsante Avvia",
-  "no_program": "{name} non è installato"
+  "no_program": "{name} non è installato",
+  "flash_signature": "{app} sul telefono è firmata con un’altra chiave",
+  "flash_signature_text": "Android rifiuta di sostituirla. Disinstallala prima dal telefono: questo ne cancella i dati"
 }

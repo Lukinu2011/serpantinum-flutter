@@ -55,5 +55,7 @@
   "no_builds": "Không có bản build để dọn",
   "set_autostart": "Chạy ứng dụng khi mở tab",
   "set_autostart_text": "Nếu tắt, ứng dụng chạy bằng nút Chạy",
-  "no_program": "Chưa cài đặt {name}"
+  "no_program": "Chưa cài đặt {name}",
+  "flash_signature": "{app} trên điện thoại được ký bằng khóa khác",
+  "flash_signature_text": "Android từ chối thay thế. Hãy gỡ ứng dụng khỏi điện thoại trước: việc này xóa dữ liệu của nó ở đó"
 }

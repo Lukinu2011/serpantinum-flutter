@@ -95,7 +95,7 @@ To change the size of the page, choose a format, type the width and the height, 
 
 The app keeps running when you close the tab. Only one app runs at a time: starting one closes the others.
 
-For **Flash**, turn on USB debugging in the developer options of the phone, connect it by USB, and accept the message on its screen.
+For **Flash**, turn on USB debugging in the developer options of the phone, connect it by USB, and accept the message on its screen. If the phone has the app signed with another debug key of your computer, that key is used. If it is signed with any other key, Android refuses the update: nothing is uninstalled for you.
 
 ## Good to know
 

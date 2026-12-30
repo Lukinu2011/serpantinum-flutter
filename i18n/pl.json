@@ -55,5 +55,7 @@
   "no_builds": "Brak kompilacji do usunięcia",
   "set_autostart": "Uruchamiaj aplikację po otwarciu karty",
   "set_autostart_text": "W przeciwnym razie aplikację uruchamia przycisk Uruchom",
-  "no_program": "{name} nie jest zainstalowany"
+  "no_program": "{name} nie jest zainstalowany",
+  "flash_signature": "{app} w telefonie jest podpisana innym kluczem",
+  "flash_signature_text": "Android nie pozwala jej zastąpić. Najpierw odinstaluj ją z telefonu: to usunie tam jej dane"
 }

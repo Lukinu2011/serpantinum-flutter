@@ -55,5 +55,7 @@
   "no_builds": "Təmizlənəcək yığma yoxdur",
   "set_autostart": "Vərəq açılanda tətbiqi işə sal",
   "set_autostart_text": "Əks halda tətbiq Başlat düyməsi ilə açılır",
-  "no_program": "{name} quraşdırılmayıb"
+  "no_program": "{name} quraşdırılmayıb",
+  "flash_signature": "{app} telefonda başqa açarla imzalanıb",
+  "flash_signature_text": "Android onu əvəz etmir. Əvvəlcə telefondan silin: bu, oradakı məlumatlarını silir"
 }

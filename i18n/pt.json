@@ -55,5 +55,7 @@
   "no_builds": "Nada para limpar",
   "set_autostart": "Executar a app ao abrir o separador",
   "set_autostart_text": "Caso contrário, a app inicia com o botão Executar",
-  "no_program": "{name} não está instalado"
+  "no_program": "{name} não está instalado",
+  "flash_signature": "{app} está assinada com outra chave no telefone",
+  "flash_signature_text": "O Android recusa substituí-la. Desinstala-a primeiro do telefone: isto apaga lá os dados dela"
 }

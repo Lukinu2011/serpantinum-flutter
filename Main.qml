@@ -438,11 +438,11 @@ PluginMain {
         if (code === 127) {
             setBuild("no_program", { "name": "flutter" });
         } else {
-            buildFailed = key === "build_failed" || key === "flash_failed";
+            buildFailed = ["build_failed", "flash_failed", "flash_signature"].indexOf(key) >= 0;
             if (buildFailed) lines = log.slice(-60);
             setBuild(key, args);
         }
-        plugin.notify(buildStatus, buildFailed ? log.slice(-3).join("\n") : detail);
+        plugin.notify(buildStatus, key === "flash_signature" ? tr("flash_signature_text") : buildFailed ? log.slice(-3).join("\n") : detail);
     }
 
     function cancelBuild() {
@@ -485,7 +485,7 @@ PluginMain {
                     startBuild(path);
                     return;
                 }
-                const key = { "0": "flash_done", "10": "flash_none", "11": "flash_auth", "12": "no_program" }[code] || "flash_failed";
+                const key = { "0": "flash_done", "10": "flash_none", "11": "flash_auth", "12": "no_program", "13": "flash_signature" }[code] || "flash_failed";
                 endJob(code, key, { "app": name, "device": device, "name": "adb" }, log, "");
             }
         });

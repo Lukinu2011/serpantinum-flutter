@@ -55,5 +55,7 @@
   "no_builds": "Geen build om op te ruimen",
   "set_autostart": "App starten bij het openen van het tabblad",
   "set_autostart_text": "Anders start de app met de knop Starten",
-  "no_program": "{name} is niet geïnstalleerd"
+  "no_program": "{name} is niet geïnstalleerd",
+  "flash_signature": "{app} op de telefoon is met een andere sleutel ondertekend",
+  "flash_signature_text": "Android vervangt de app niet. Verwijder hem eerst van de telefoon: dat wist daar de gegevens"
 }

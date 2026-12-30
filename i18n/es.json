@@ -55,5 +55,7 @@
   "no_builds": "Nada que limpiar",
   "set_autostart": "Ejecutar la app al abrir la pestaña",
   "set_autostart_text": "Si no, la app se inicia con el botón Ejecutar",
-  "no_program": "{name} no está instalado"
+  "no_program": "{name} no está instalado",
+  "flash_signature": "{app} está firmada con otra clave en el teléfono",
+  "flash_signature_text": "Android no permite reemplazarla. Desinstálala primero del teléfono: esto borra allí sus datos"
 }
