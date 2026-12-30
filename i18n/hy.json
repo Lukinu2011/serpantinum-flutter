@@ -80,5 +80,10 @@
   "create_failed": "{app}-ի ստեղծումը ձախողվեց",
   "place": "Տեղը",
   "in_folder": "Տարբերակները պահել հավելվածի անունով պանակում",
-  "version_exists": "Այս հավելվածն արդեն կա. նոր տարբերակը կդրվի մյուսների կողքին"
+  "version_exists": "Այս հավելվածն արդեն կա. նոր տարբերակը կդրվի մյուսների կողքին",
+  "update_flutter": "Թարմացնել Flutter-ը {version} տարբերակի",
+  "flutter_updating": "Flutter-ը թարմացվում է {version} տարբերակի…",
+  "flutter_updated": "Flutter-ը թարմացվեց {version} տարբերակի",
+  "flutter_failed": "Flutter-ի թարմացումը ձախողվեց",
+  "flutter_changed": "Flutter-ի ֆայլերը փոփոխված են. թարմացրու այն տերմինալում"
 }

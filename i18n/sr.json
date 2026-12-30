@@ -80,5 +80,10 @@
   "create_failed": "Прављење {app} није успело",
   "place": "Локација",
   "in_folder": "Стави верзије у фасциклу са називом апликације",
-  "version_exists": "Ова апликација већ постоји: нова верзија иде поред осталих"
+  "version_exists": "Ова апликација већ постоји: нова верзија иде поред осталих",
+  "update_flutter": "Ажурирај Flutter на {version}",
+  "flutter_updating": "Ажурирање Flutter-а на {version}…",
+  "flutter_updated": "Flutter је ажуриран на {version}",
+  "flutter_failed": "Ажурирање Flutter-а није успело",
+  "flutter_changed": "Датотеке Flutter-а су измењене: ажурирај га у терминалу"
 }

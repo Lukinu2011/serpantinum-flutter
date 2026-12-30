@@ -80,5 +80,10 @@
   "create_failed": "Stvaranje {app} nije uspjelo",
   "place": "Lokacija",
   "in_folder": "Spremi verzije u mapu s nazivom aplikacije",
-  "version_exists": "Ova aplikacija već postoji: nova verzija ide uz ostale"
+  "version_exists": "Ova aplikacija već postoji: nova verzija ide uz ostale",
+  "update_flutter": "Ažuriraj Flutter na {version}",
+  "flutter_updating": "Ažuriranje Fluttera na {version}…",
+  "flutter_updated": "Flutter je ažuriran na {version}",
+  "flutter_failed": "Ažuriranje Fluttera nije uspjelo",
+  "flutter_changed": "Datoteke Fluttera su izmijenjene: ažuriraj ga u terminalu"
 }

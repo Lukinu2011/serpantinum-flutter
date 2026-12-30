@@ -12,6 +12,7 @@ Run, reload and build your Flutter apps without leaving the desktop, in a quick 
 - Finds the projects in your folders and groups their versions
 - Builds the APK, installs it on your phone over USB and opens it
 - Shows the space used by the builds and cleans them
+- Offers the new versions of Flutter and installs them in one click
 
 ## Requirements
 
@@ -21,6 +22,7 @@ Run, reload and build your Flutter apps without leaving the desktop, in a quick 
 - [ski](https://github.com/ilyamiro/Ski) for the **Browse…** button, or `zenity` if ski is not installed
 - `jq` and Hyprland, only for the keyboard shortcut and to reuse your keyboard layout
 - `adb`, only for **Flash**
+- `git`, which Flutter needs too
 - `setpriv` and `setsid`, from `util-linux`, already there on most systems
 
 If Flutter is missing, the tab says so and links to the official installation guide. The plugin never installs it by itself.
@@ -95,6 +97,7 @@ The versions of an app are grouped, even when they are in different folders. If 
 | Plus | Creates a new app, see below |
 | Open folder | Opens the folder of the APKs in ski, or in the default file manager |
 | Broom | Shows the space used by the builds and cleans them, in two clicks. Flutter creates them again when needed; the APKs are kept |
+| **Update Flutter to …** | Appears when a new version of Flutter is available, and installs it, see below |
 
 To change the size of the page, choose a format, type the width and the height, or drag the corner of the panel. Double-click that corner to go back to 400 × 700.
 
@@ -114,6 +117,12 @@ If the app exists already, the new one takes the next number, `v2`, `v3` and so 
 The organization and the name make the Android identifier, for example `com.example.notes`: Google Play refuses `com.example`, so change it if you want to publish the app.
 
 To start from the code you have, the copy button duplicates the selected app to its next version, without the build files. Both versions keep the same Android identifier: on the phone, one replaces the other.
+
+### Update Flutter
+
+The plugin looks for a new version when the tab opens, at most every six hours, in the channel you use. The button then runs `flutter upgrade`, whose messages are in the terminal page. A running app is closed first, and started again after the update.
+
+If files of Flutter were changed, nothing is updated and the plugin says so. Only its `pubspec.lock` files, which Flutter writes itself, are put back to their original state. If Flutter was installed by a package manager, update it with that instead.
 
 ## Good to know
 
@@ -147,6 +156,7 @@ They are all written `serpantinum plugin ipc lukinu.flutter <command>`:
 | `create <name> <organization>` | Creates an app, or its next version, at the last location used |
 | `duplicate` | Copies the selected app to its next version |
 | `openBuilds` | Opens the folder of the APKs |
+| `upgradeFlutter` | Updates Flutter, if a new version was found |
 | `log` | Prints the messages |
 | `folders` | Lists the folders searched |
 | `showPage <page>` | Opens the tab on `folders`, `log`, `builds`, `new`, or `app` |

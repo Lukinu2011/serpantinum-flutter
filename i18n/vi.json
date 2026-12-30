@@ -80,5 +80,10 @@
   "create_failed": "Không tạo được {app}",
   "place": "Vị trí",
   "in_folder": "Đặt các phiên bản trong thư mục mang tên ứng dụng",
-  "version_exists": "Ứng dụng này đã có: phiên bản mới nằm cạnh các phiên bản khác"
+  "version_exists": "Ứng dụng này đã có: phiên bản mới nằm cạnh các phiên bản khác",
+  "update_flutter": "Cập nhật Flutter lên {version}",
+  "flutter_updating": "Đang cập nhật Flutter lên {version}…",
+  "flutter_updated": "Đã cập nhật Flutter lên {version}",
+  "flutter_failed": "Cập nhật Flutter thất bại",
+  "flutter_changed": "Các tệp của Flutter đã bị thay đổi: hãy cập nhật trong terminal"
 }

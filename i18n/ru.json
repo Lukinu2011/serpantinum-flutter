@@ -80,5 +80,10 @@
   "create_failed": "Не удалось создать {app}",
   "place": "Расположение",
   "in_folder": "Хранить версии в папке с именем приложения",
-  "version_exists": "Это приложение уже есть: новая версия появится рядом с остальными"
+  "version_exists": "Это приложение уже есть: новая версия появится рядом с остальными",
+  "update_flutter": "Обновить Flutter до {version}",
+  "flutter_updating": "Обновление Flutter до {version}…",
+  "flutter_updated": "Flutter обновлён до {version}",
+  "flutter_failed": "Не удалось обновить Flutter",
+  "flutter_changed": "Файлы Flutter изменены: обновите его в терминале"
 }

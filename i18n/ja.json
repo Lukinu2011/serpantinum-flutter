@@ -80,5 +80,10 @@
   "create_failed": "{app} の作成に失敗しました",
   "place": "場所",
   "in_folder": "バージョンをアプリ名のフォルダーにまとめる",
-  "version_exists": "このアプリは既に存在します。新しいバージョンは他のバージョンと同じ場所に作成されます"
+  "version_exists": "このアプリは既に存在します。新しいバージョンは他のバージョンと同じ場所に作成されます",
+  "update_flutter": "Flutter を {version} に更新",
+  "flutter_updating": "Flutter を {version} に更新中…",
+  "flutter_updated": "Flutter を {version} に更新しました",
+  "flutter_failed": "Flutter の更新に失敗しました",
+  "flutter_changed": "Flutter のファイルが変更されています。ターミナルで更新してください"
 }

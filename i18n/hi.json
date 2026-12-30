@@ -80,5 +80,10 @@
   "create_failed": "{app} नहीं बन सका",
   "place": "स्थान",
   "in_folder": "संस्करणों को ऐप के नाम वाले फ़ोल्डर में रखें",
-  "version_exists": "यह ऐप पहले से मौजूद है: नया संस्करण बाकी के साथ रखा जाएगा"
+  "version_exists": "यह ऐप पहले से मौजूद है: नया संस्करण बाकी के साथ रखा जाएगा",
+  "update_flutter": "Flutter को {version} पर अपडेट करें",
+  "flutter_updating": "Flutter {version} पर अपडेट हो रहा है…",
+  "flutter_updated": "Flutter {version} पर अपडेट हो गया",
+  "flutter_failed": "Flutter का अपडेट विफल",
+  "flutter_changed": "Flutter की फ़ाइलें बदली गई हैं: इसे टर्मिनल में अपडेट करें"
 }

@@ -80,5 +80,10 @@
   "create_failed": "فشل إنشاء {app}",
   "place": "الموقع",
   "in_folder": "وضع إصداراته في مجلد باسم التطبيق",
-  "version_exists": "هذا التطبيق موجود بالفعل: سيوضع الإصدار الجديد بجانب الإصدارات الأخرى"
+  "version_exists": "هذا التطبيق موجود بالفعل: سيوضع الإصدار الجديد بجانب الإصدارات الأخرى",
+  "update_flutter": "تحديث Flutter إلى {version}",
+  "flutter_updating": "جارٍ تحديث Flutter إلى {version}…",
+  "flutter_updated": "تم تحديث Flutter إلى {version}",
+  "flutter_failed": "فشل تحديث Flutter",
+  "flutter_changed": "تم تعديل ملفات Flutter: حدّثه من الطرفية"
 }

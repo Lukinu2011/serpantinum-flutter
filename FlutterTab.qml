@@ -56,6 +56,7 @@ QuickActionTab {
     function begin() {
         if (!active || !main) return;
         main.scan();
+        main.checkFlutter();
         // Nothing to run without a folder: show where to add one.
         if (main.folders.length === 0) main.page = "folders";
         main.autoStart();
@@ -197,6 +198,8 @@ QuickActionTab {
             }
             PluginButton {
                 text: root.main && root.main.running ? root.tr("stop") : root.tr("start")
+                enabled: root.main !== null && !root.main.upgrading
+                opacity: enabled ? 1 : 0.4
                 onClicked: root.main.running ? root.main.stop() : root.main.start()
             }
             PluginIconButton {
@@ -222,13 +225,13 @@ QuickActionTab {
 
             PluginButton {
                 text: root.main && root.main.building ? root.tr("cancel") : root.tr("build_apk")
-                enabled: root.main !== null && !root.main.flashing
+                enabled: root.main !== null && !root.main.flashing && !root.main.upgrading
                 opacity: enabled ? 1 : 0.4
                 onClicked: root.main.building ? root.main.cancelBuild() : root.main.build()
             }
             PluginButton {
                 text: root.tr("flash")
-                enabled: root.main !== null && !root.main.building && !root.main.flashing
+                enabled: root.main !== null && !root.main.building && !root.main.flashing && !root.main.upgrading
                 opacity: enabled ? 1 : 0.4
                 onClicked: root.main.flash()
             }
@@ -291,6 +294,15 @@ QuickActionTab {
                 icon: "󰑵"
                 onClicked: root.main.resizePage(root.pageHeight, root.pageWidth, true)
             }
+        }
+
+        // Shown only if there is a new version of Flutter.
+        PluginButton {
+            visible: root.main !== null && root.main.newFlutter !== "" && !root.main.upgrading
+            text: root.main ? root.tr("update_flutter", { "version": root.main.newFlutter }) : ""
+            enabled: root.main !== null && root.main.idle
+            opacity: enabled ? 1 : 0.4
+            onClicked: root.main.upgradeFlutter()
         }
 
         PluginText {

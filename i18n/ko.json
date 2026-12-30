@@ -80,5 +80,10 @@
   "create_failed": "{app} 만들기 실패",
   "place": "위치",
   "in_folder": "버전을 앱 이름의 폴더에 모으기",
-  "version_exists": "이 앱이 이미 있습니다. 새 버전은 다른 버전 옆에 만들어집니다"
+  "version_exists": "이 앱이 이미 있습니다. 새 버전은 다른 버전 옆에 만들어집니다",
+  "update_flutter": "Flutter를 {version}(으)로 업데이트",
+  "flutter_updating": "Flutter를 {version}(으)로 업데이트 중…",
+  "flutter_updated": "Flutter가 {version}(으)로 업데이트됨",
+  "flutter_failed": "Flutter 업데이트 실패",
+  "flutter_changed": "Flutter 파일이 변경되었습니다. 터미널에서 업데이트하세요"
 }

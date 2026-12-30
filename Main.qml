@@ -116,6 +116,14 @@ PluginMain {
     // Why the last creation was refused, shown in its form.
     property string createError: ""
     readonly property string organization: String(plugin ? plugin.setting("org", "com.example") : "")
+    // Newer version of Flutter, empty if there is none.
+    property string newFlutter: ""
+    property bool checkingFlutter: false
+    property real flutterChecked: 0
+    // Update of Flutter. It waits for the app to close, then starts it again.
+    property var upgradeJob: null
+    property bool upgradeWaiting: false
+    readonly property bool upgrading: upgradeWaiting || upgradeJob !== null
     // What the form of a new project holds, kept while its folder is picked.
     property string newName: ""
     property string newPlace: ""
@@ -296,7 +304,7 @@ PluginMain {
 
     // again: the same launch goes on, after a change of app or a window that did not come.
     function start(again) {
-        if (running || !scanned) return;
+        if (running || upgrading || !scanned) return;
         if (again !== true) retried = false;
         wanted = true;
         failed = false;
@@ -496,7 +504,7 @@ PluginMain {
     }
 
     function build() {
-        if (app === "" || building || flashing || creating) return;
+        if (app === "" || !idle) return;
         flashAfterBuild = false;
         startBuild(app);
     }
@@ -537,7 +545,7 @@ PluginMain {
             flutterMissing = true;
             setBuild("no_program", { "name": "flutter" });
         } else {
-            buildFailed = ["build_failed", "flash_failed", "flash_signature"].indexOf(key) >= 0;
+            buildFailed = ["build_failed", "flash_failed", "flash_signature", "flutter_failed", "flutter_changed"].indexOf(key) >= 0;
             if (buildFailed) {
                 clearLines();
                 lines = log.slice(-60);
@@ -557,7 +565,7 @@ PluginMain {
 
     // Installs the app on the phone, after a build if the code has changed.
     function flash() {
-        if (app === "" || building || flashing || creating) return;
+        if (app === "" || !idle) return;
         startFlash(app, false);
     }
 
@@ -595,6 +603,58 @@ PluginMain {
         else setBuild("denied");
     }
 
+    // ---- Update of Flutter
+
+    // Looks for a new version when the tab opens, at most every six hours.
+    function checkFlutter() {
+        if (!allowed || flutterMissing || checkingFlutter || upgrading || Date.now() - flutterChecked < 6 * 3600 * 1000) return;
+        checkingFlutter = plugin.exec(script("upgrade", ["check"]), (code, out) => {
+            checkingFlutter = false;
+            // Without network, the next opening tries again.
+            if (code !== 0 || upgrading) return;
+            flutterChecked = Date.now();
+            const match = out.match(/^VERSION (\S+)/m);
+            newFlutter = match ? match[1] : "";
+        }, { "timeout": 120000 });
+    }
+
+    // Flutter cannot be replaced while it runs an app.
+    function upgradeFlutter() {
+        if (!idle || newFlutter === "") return;
+        if (running) {
+            upgradeWaiting = true;
+            setBuild("flutter_updating", { "version": newFlutter });
+            stop();
+        } else {
+            startUpgrade(false);
+        }
+    }
+
+    function startUpgrade(startAgain) {
+        const version = newFlutter;
+        const log = [];
+        const read = raw => {
+            const line = clean(raw);
+            if (line === "") return;
+            log.push(line);
+            addLog(line);
+        };
+        buildFailed = false;
+        upgradeJob = plugin.run(script("upgrade"), {
+            "onLine": read,
+            "onErrorLine": read,
+            "onExit": code => {
+                upgradeJob = null;
+                if (code === 0) newFlutter = "";
+                endJob(code, code === 0 ? "flutter_updated" : code === 30 ? "flutter_changed" : "flutter_failed", { "version": version }, log, "");
+                if (code === 0 && startAgain) start();
+            }
+        });
+        upgradeWaiting = false;
+        if (upgradeJob) setBuild("flutter_updating", { "version": version });
+        else setBuild("denied");
+    }
+
     // ---- New project
 
     function validName(name) {
@@ -623,7 +683,7 @@ PluginMain {
         return target.place + (target.sub ? "/" + target.sub : "") + "/app_" + name + "_v" + nextVersion(name);
     }
 
-    readonly property bool idle: allowed && !creating && !building && !flashing
+    readonly property bool idle: allowed && !creating && !building && !flashing && !upgrading
 
     function canCreate(name, org) {
         const place = newTarget(name).place;
@@ -790,6 +850,7 @@ PluginMain {
         if (folders.length > 0 && plugin.setting("place") === undefined) newPlace = shortPath(folders[0]);
         scan();
     }
+    onRunningChanged: if (!running && upgradeWaiting) Qt.callLater(startUpgrade, true)
     onPageChanged: if (page === "builds") measureBuilds()
     onAllowedChanged: {
         if (allowed) scan();
@@ -892,6 +953,7 @@ PluginMain {
         function create(name: string, org: string) { root.createApp(name, org || root.organization); }
         function duplicate() { root.duplicate(); }
         function openBuilds() { root.openBuilds(); }
+        function upgradeFlutter() { root.upgradeFlutter(); }
         function log(): string {
             root.flushLines();
             return root.logLines.join("\n");

@@ -80,5 +80,10 @@
   "create_failed": "Maken van {app} mislukt",
   "place": "Locatie",
   "in_folder": "Versies in een map met de naam van de app zetten",
-  "version_exists": "Deze app bestaat al: de nieuwe versie komt naast de andere"
+  "version_exists": "Deze app bestaat al: de nieuwe versie komt naast de andere",
+  "update_flutter": "Flutter bijwerken naar {version}",
+  "flutter_updating": "Flutter wordt bijgewerkt naar {version}…",
+  "flutter_updated": "Flutter bijgewerkt naar {version}",
+  "flutter_failed": "Bijwerken van Flutter mislukt",
+  "flutter_changed": "Bestanden van Flutter zijn gewijzigd: werk het bij in een terminal"
 }

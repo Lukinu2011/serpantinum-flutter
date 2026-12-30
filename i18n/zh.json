@@ -80,5 +80,10 @@
   "create_failed": "创建 {app} 失败",
   "place": "位置",
   "in_folder": "将各版本放入以应用命名的文件夹",
-  "version_exists": "此应用已存在：新版本将放在其他版本旁边"
+  "version_exists": "此应用已存在：新版本将放在其他版本旁边",
+  "update_flutter": "将 Flutter 更新到 {version}",
+  "flutter_updating": "正在将 Flutter 更新到 {version}…",
+  "flutter_updated": "Flutter 已更新到 {version}",
+  "flutter_failed": "Flutter 更新失败",
+  "flutter_changed": "Flutter 的文件已被修改：请在终端中更新"
 }

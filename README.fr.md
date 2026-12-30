@@ -12,6 +12,7 @@ Lance, recharge et compile tes applications Flutter sans quitter le bureau, dans
 - Trouve les projets dans tes dossiers et regroupe leurs versions
 - Crée l'APK, l'installe sur ton téléphone en USB et l'ouvre
 - Montre la place prise par les builds et les nettoie
+- Propose les nouvelles versions de Flutter et les installe en un clic
 
 ## Ce qu'il faut
 
@@ -21,6 +22,7 @@ Lance, recharge et compile tes applications Flutter sans quitter le bureau, dans
 - [ski](https://github.com/ilyamiro/Ski) pour le bouton **Parcourir…**, ou `zenity` s'il n'est pas installé
 - `jq` et Hyprland, seulement pour le raccourci et pour reprendre la disposition du clavier
 - `adb`, seulement pour **Flash**
+- `git`, dont Flutter a aussi besoin
 - `setpriv` et `setsid`, de `util-linux`, déjà présents sur la plupart des systèmes
 
 Si Flutter est absent, l'onglet le signale et propose le guide d'installation officiel. Le plugin ne l'installe jamais lui-même.
@@ -95,6 +97,7 @@ Les versions d'une même application sont réunies, même si elles sont dans des
 | Plus | Crée une nouvelle app, voir plus bas |
 | Dossier ouvert | Ouvre le dossier des APK dans ski, ou dans le gestionnaire de fichiers par défaut |
 | Balai | Affiche la place prise par les builds et les nettoie, en deux clics. Flutter les recrée au besoin ; les APK sont conservés |
+| **Mettre à jour Flutter vers …** | Apparaît quand une nouvelle version de Flutter est disponible, et l'installe, voir plus bas |
 
 Pour changer la taille de la page, choisis un format, saisis la largeur et la hauteur, ou fais glisser le coin du panneau. Un double-clic sur ce coin remet la taille à 400 × 700.
 
@@ -114,6 +117,12 @@ Si l'app existe déjà, la nouvelle prend le numéro suivant, `v2`, `v3`, etc., 
 L'organisation et le nom forment l'identifiant Android, par exemple `com.example.notes` : Google Play refuse `com.example`, change-le donc si tu veux publier l'app.
 
 Pour partir du code que tu as déjà, le bouton copier duplique l'app choisie vers sa version suivante, sans les fichiers de build. Les deux versions gardent le même identifiant Android : sur le téléphone, l'une remplace l'autre.
+
+### Mettre à jour Flutter
+
+Le plugin cherche une nouvelle version à l'ouverture de l'onglet, au plus toutes les six heures, dans le canal que tu utilises. Le bouton lance alors `flutter upgrade`, dont les messages sont dans la page du terminal. Une app en marche est d'abord fermée, puis relancée après la mise à jour.
+
+Si des fichiers de Flutter ont été modifiés, rien n'est mis à jour et le plugin le signale. Seuls ses fichiers `pubspec.lock`, que Flutter écrit lui-même, sont remis dans leur état d'origine. Si Flutter a été installé par un gestionnaire de paquets, mets-le à jour avec celui-ci.
 
 ## Bon à savoir
 
@@ -147,6 +156,7 @@ Elles s'écrivent toutes `serpantinum plugin ipc lukinu.flutter <commande>` :
 | `create <nom> <organisation>` | Crée une app, ou sa version suivante, au dernier emplacement utilisé |
 | `duplicate` | Copie l'app choisie vers sa version suivante |
 | `openBuilds` | Ouvre le dossier des APK |
+| `upgradeFlutter` | Met Flutter à jour, si une nouvelle version a été trouvée |
 | `log` | Affiche les messages |
 | `folders` | Liste les dossiers parcourus |
 | `showPage <page>` | Ouvre l'onglet sur `folders`, `log`, `builds`, `new` ou `app` |

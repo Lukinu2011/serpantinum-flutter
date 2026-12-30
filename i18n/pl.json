@@ -80,5 +80,10 @@
   "create_failed": "Nie udało się utworzyć {app}",
   "place": "Lokalizacja",
   "in_folder": "Umieść wersje w folderze o nazwie aplikacji",
-  "version_exists": "Ta aplikacja już istnieje: nowa wersja trafi obok pozostałych"
+  "version_exists": "Ta aplikacja już istnieje: nowa wersja trafi obok pozostałych",
+  "update_flutter": "Zaktualizuj Flutter do {version}",
+  "flutter_updating": "Aktualizowanie Flutter do {version}…",
+  "flutter_updated": "Zaktualizowano Flutter do {version}",
+  "flutter_failed": "Nie udało się zaktualizować Flutter",
+  "flutter_changed": "Pliki Flutter zostały zmienione: zaktualizuj go w terminalu"
 }

@@ -80,5 +80,10 @@
   "create_failed": "{app} yaradıla bilmədi",
   "place": "Yer",
   "in_folder": "Versiyaları tətbiqin adını daşıyan qovluğa yığ",
-  "version_exists": "Bu tətbiq artıq var: yeni versiya digərlərinin yanına əlavə olunur"
+  "version_exists": "Bu tətbiq artıq var: yeni versiya digərlərinin yanına əlavə olunur",
+  "update_flutter": "Flutter-i {version} versiyasına yenilə",
+  "flutter_updating": "Flutter {version} versiyasına yenilənir…",
+  "flutter_updated": "Flutter {version} versiyasına yeniləndi",
+  "flutter_failed": "Flutter yenilənə bilmədi",
+  "flutter_changed": "Flutter-in faylları dəyişdirilib: onu terminalda yenilə"
 }

@@ -80,5 +80,10 @@
   "create_failed": "Не вдалося створити {app}",
   "place": "Розташування",
   "in_folder": "Зберігати версії в теці з назвою застосунку",
-  "version_exists": "Цей застосунок уже є: нова версія з’явиться поруч з іншими"
+  "version_exists": "Цей застосунок уже є: нова версія з’явиться поруч з іншими",
+  "update_flutter": "Оновити Flutter до {version}",
+  "flutter_updating": "Оновлення Flutter до {version}…",
+  "flutter_updated": "Flutter оновлено до {version}",
+  "flutter_failed": "Не вдалося оновити Flutter",
+  "flutter_changed": "Файли Flutter змінено: онови його в терміналі"
 }

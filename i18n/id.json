@@ -80,5 +80,10 @@
   "create_failed": "Gagal membuat {app}",
   "place": "Lokasi",
   "in_folder": "Simpan versinya dalam folder bernama aplikasi",
-  "version_exists": "Aplikasi ini sudah ada: versi baru ditaruh di samping yang lain"
+  "version_exists": "Aplikasi ini sudah ada: versi baru ditaruh di samping yang lain",
+  "update_flutter": "Perbarui Flutter ke {version}",
+  "flutter_updating": "Memperbarui Flutter ke {version}…",
+  "flutter_updated": "Flutter diperbarui ke {version}",
+  "flutter_failed": "Pembaruan Flutter gagal",
+  "flutter_changed": "Ada file Flutter yang diubah: perbarui lewat terminal"
 }

@@ -80,5 +80,10 @@
   "create_failed": "{app} oluşturulamadı",
   "place": "Konum",
   "in_folder": "Sürümleri uygulamanın adını taşıyan bir klasöre koy",
-  "version_exists": "Bu uygulama zaten var: yeni sürüm diğerlerinin yanına eklenir"
+  "version_exists": "Bu uygulama zaten var: yeni sürüm diğerlerinin yanına eklenir",
+  "update_flutter": "Flutter'ı {version} sürümüne güncelle",
+  "flutter_updating": "Flutter {version} sürümüne güncelleniyor…",
+  "flutter_updated": "Flutter {version} sürümüne güncellendi",
+  "flutter_failed": "Flutter güncellenemedi",
+  "flutter_changed": "Flutter dosyaları değiştirilmiş: terminalde güncelle"
 }

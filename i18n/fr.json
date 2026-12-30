@@ -80,5 +80,10 @@
   "create_failed": "La création de {app} a échoué",
   "place": "Emplacement",
   "in_folder": "Ranger ses versions dans un dossier au nom de l’app",
-  "version_exists": "Cette app existe déjà : la nouvelle version va à côté des autres"
+  "version_exists": "Cette app existe déjà : la nouvelle version va à côté des autres",
+  "update_flutter": "Mettre à jour Flutter vers {version}",
+  "flutter_updating": "Mise à jour de Flutter vers {version}…",
+  "flutter_updated": "Flutter mis à jour vers {version}",
+  "flutter_failed": "La mise à jour de Flutter a échoué",
+  "flutter_changed": "Des fichiers de Flutter ont été modifiés : mets-le à jour dans un terminal"
 }
