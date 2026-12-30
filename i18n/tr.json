@@ -78,5 +78,7 @@
   "creating": "{app} oluşturuluyor…",
   "created": "{app} listeye eklendi",
   "create_failed": "{app} oluşturulamadı",
-  "create_exists": "{folder} zaten var"
+  "place": "Konum",
+  "in_folder": "Sürümleri uygulamanın adını taşıyan bir klasöre koy",
+  "version_exists": "Bu uygulama zaten var: yeni sürüm diğerlerinin yanına eklenir"
 }

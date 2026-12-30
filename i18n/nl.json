@@ -78,5 +78,7 @@
   "creating": "{app} maken…",
   "created": "{app} aan de lijst toegevoegd",
   "create_failed": "Maken van {app} mislukt",
-  "create_exists": "{folder} bestaat al"
+  "place": "Locatie",
+  "in_folder": "Versies in een map met de naam van de app zetten",
+  "version_exists": "Deze app bestaat al: de nieuwe versie komt naast de andere"
 }

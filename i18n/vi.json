@@ -78,5 +78,7 @@
   "creating": "Đang tạo {app}…",
   "created": "Đã thêm {app} vào danh sách",
   "create_failed": "Không tạo được {app}",
-  "create_exists": "{folder} đã tồn tại"
+  "place": "Vị trí",
+  "in_folder": "Đặt các phiên bản trong thư mục mang tên ứng dụng",
+  "version_exists": "Ứng dụng này đã có: phiên bản mới nằm cạnh các phiên bản khác"
 }

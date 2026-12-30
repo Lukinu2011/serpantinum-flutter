@@ -78,5 +78,7 @@
   "creating": "{app} を作成中…",
   "created": "{app} を一覧に追加しました",
   "create_failed": "{app} の作成に失敗しました",
-  "create_exists": "{folder} は既に存在します"
+  "place": "場所",
+  "in_folder": "バージョンをアプリ名のフォルダーにまとめる",
+  "version_exists": "このアプリは既に存在します。新しいバージョンは他のバージョンと同じ場所に作成されます"
 }

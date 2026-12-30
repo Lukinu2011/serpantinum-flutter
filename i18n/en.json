@@ -78,5 +78,7 @@
   "creating": "Creating {app}…",
   "created": "{app} added to the list",
   "create_failed": "Creation of {app} failed",
-  "create_exists": "{folder} already exists"
+  "place": "Location",
+  "in_folder": "Put its versions in a folder named after the app",
+  "version_exists": "This app exists already: the new version goes next to the others"
 }

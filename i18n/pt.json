@@ -78,5 +78,7 @@
   "creating": "A criar {app}…",
   "created": "{app} adicionada à lista",
   "create_failed": "Falha ao criar {app}",
-  "create_exists": "{folder} já existe"
+  "place": "Localização",
+  "in_folder": "Guardar as versões numa pasta com o nome da app",
+  "version_exists": "Esta app já existe: a nova versão fica junto das outras"
 }

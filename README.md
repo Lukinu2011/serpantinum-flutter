@@ -91,6 +91,7 @@ The versions of an app are grouped, even when they are in different folders. If 
 | **Flash** | Installs the app on the phone connected by USB and opens it. The APK is built first if it is missing or if the code has changed |
 | Terminal | Shows the messages of Flutter, the app and the builds |
 | Folder | Manages the folders and the keyboard shortcut |
+| Copy | Duplicates the selected app to its next version |
 | Plus | Creates a new app, see below |
 | Open folder | Opens the folder of the APKs in ski, or in the default file manager |
 | Broom | Shows the space used by the builds and cleans them, in two clicks. Flutter creates them again when needed; the APKs are kept |
@@ -103,7 +104,16 @@ For **Flash**, turn on USB debugging in the developer options of the phone, conn
 
 ### New app
 
-The plus button asks for a name and an organization, then runs `flutter create` for Android and Linux in a new folder, `app_<name>_v1`, inside one of your folders. An existing folder is never changed. The organization and the name make the Android identifier, for example `com.example.notes`: Google Play refuses `com.example`, so change it if you want to publish the app. The new app joins the list, and the selected one stays the same.
+The plus button asks for a name and an organization, then runs `flutter create` for Android and Linux in a new folder, `app_<name>_v1`. Choose where it goes:
+
+- type the location, or pick it with **Browse…**: it is added to your folders if needed;
+- a switch puts the versions in a folder named after the app, for example `~/Apps/notes/app_notes_v1`.
+
+If the app exists already, the new one takes the next number, `v2`, `v3` and so on, next to the other versions. An existing project is never changed. The new app joins the list, and the selected one stays the same.
+
+The organization and the name make the Android identifier, for example `com.example.notes`: Google Play refuses `com.example`, so change it if you want to publish the app.
+
+To start from the code you have, the copy button duplicates the selected app to its next version, without the build files. Both versions keep the same Android identifier: on the phone, one replaces the other.
 
 ## Good to know
 
@@ -134,7 +144,8 @@ They are all written `serpantinum plugin ipc lukinu.flutter <command>`:
 | `reload`, `restart` | Reloads or restarts the app |
 | `build`, `cancelBuild` | Creates the APK, or cancels it |
 | `flash` | Installs the app on the phone |
-| `create <name> <organization>` | Creates an app in the first folder |
+| `create <name> <organization>` | Creates an app, or its next version, at the last location used |
+| `duplicate` | Copies the selected app to its next version |
 | `openBuilds` | Opens the folder of the APKs |
 | `log` | Prints the messages |
 | `folders` | Lists the folders searched |

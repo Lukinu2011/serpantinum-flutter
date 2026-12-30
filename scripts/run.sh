@@ -10,6 +10,9 @@ if [ -f "$cache/CMakeCache.txt" ] && ! grep -qxF "CMAKE_HOME_DIRECTORY:INTERNAL=
     rm -rf "$cache"
 fi
 
+# Without this folder CMake fails, and Flutter only makes it again without its cache.
+[ -d build/native_assets/linux ] || rm -rf .dart_tool/flutter_build
+
 unset DISPLAY
 export WAYLAND_DISPLAY="$2" GDK_BACKEND=wayland
 # The embedded compositor does not receive GPU buffers.

@@ -91,6 +91,7 @@ Les versions d'une même application sont réunies, même si elles sont dans des
 | **Flasher** | Installe l'app sur le téléphone branché en USB et l'ouvre. L'APK est d'abord créé s'il manque ou si le code a changé |
 | Terminal | Affiche les messages de Flutter, de l'app et des builds |
 | Dossier | Gère les dossiers et le raccourci clavier |
+| Copier | Duplique l'app choisie vers sa version suivante |
 | Plus | Crée une nouvelle app, voir plus bas |
 | Dossier ouvert | Ouvre le dossier des APK dans ski, ou dans le gestionnaire de fichiers par défaut |
 | Balai | Affiche la place prise par les builds et les nettoie, en deux clics. Flutter les recrée au besoin ; les APK sont conservés |
@@ -103,7 +104,16 @@ Pour **Flasher**, active le débogage USB dans les options pour développeurs du
 
 ### Nouvelle app
 
-Le bouton plus demande un nom et une organisation, puis lance `flutter create` pour Android et Linux dans un nouveau dossier, `app_<nom>_v1`, placé dans l'un de tes dossiers. Un dossier existant n'est jamais modifié. L'organisation et le nom forment l'identifiant Android, par exemple `com.example.notes` : Google Play refuse `com.example`, change-le donc si tu veux publier l'app. La nouvelle app s'ajoute à la liste, et l'app choisie reste la même.
+Le bouton plus demande un nom et une organisation, puis lance `flutter create` pour Android et Linux dans un nouveau dossier, `app_<nom>_v1`. Choisis où il va :
+
+- tape l'emplacement, ou choisis-le avec **Parcourir…** : il s'ajoute à tes dossiers si besoin ;
+- un interrupteur range les versions dans un dossier au nom de l'app, par exemple `~/Apps/notes/app_notes_v1`.
+
+Si l'app existe déjà, la nouvelle prend le numéro suivant, `v2`, `v3`, etc., à côté des autres versions. Un projet existant n'est jamais modifié. La nouvelle app s'ajoute à la liste, et l'app choisie reste la même.
+
+L'organisation et le nom forment l'identifiant Android, par exemple `com.example.notes` : Google Play refuse `com.example`, change-le donc si tu veux publier l'app.
+
+Pour partir du code que tu as déjà, le bouton copier duplique l'app choisie vers sa version suivante, sans les fichiers de build. Les deux versions gardent le même identifiant Android : sur le téléphone, l'une remplace l'autre.
 
 ## Bon à savoir
 
@@ -134,7 +144,8 @@ Elles s'écrivent toutes `serpantinum plugin ipc lukinu.flutter <commande>` :
 | `reload`, `restart` | Recharge ou redémarre l'app |
 | `build`, `cancelBuild` | Crée l'APK, ou l'annule |
 | `flash` | Installe l'app sur le téléphone |
-| `create <nom> <organisation>` | Crée une app dans le premier dossier |
+| `create <nom> <organisation>` | Crée une app, ou sa version suivante, au dernier emplacement utilisé |
+| `duplicate` | Copie l'app choisie vers sa version suivante |
 | `openBuilds` | Ouvre le dossier des APK |
 | `log` | Affiche les messages |
 | `folders` | Liste les dossiers parcourus |

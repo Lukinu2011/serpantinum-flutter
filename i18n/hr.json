@@ -78,5 +78,7 @@
   "creating": "Stvaranje {app}…",
   "created": "{app} dodana na popis",
   "create_failed": "Stvaranje {app} nije uspjelo",
-  "create_exists": "{folder} već postoji"
+  "place": "Lokacija",
+  "in_folder": "Spremi verzije u mapu s nazivom aplikacije",
+  "version_exists": "Ova aplikacija već postoji: nova verzija ide uz ostale"
 }

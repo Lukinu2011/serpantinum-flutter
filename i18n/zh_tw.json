@@ -78,5 +78,7 @@
   "creating": "正在建立 {app}…",
   "created": "{app} 已加入清單",
   "create_failed": "建立 {app} 失敗",
-  "create_exists": "{folder} 已存在"
+  "place": "位置",
+  "in_folder": "將各版本放入以應用程式命名的資料夾",
+  "version_exists": "此應用程式已存在：新版本會放在其他版本旁邊"
 }

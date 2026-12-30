@@ -78,5 +78,7 @@
   "creating": "{app} yaradılır…",
   "created": "{app} siyahıya əlavə edildi",
   "create_failed": "{app} yaradıla bilmədi",
-  "create_exists": "{folder} artıq mövcuddur"
+  "place": "Yer",
+  "in_folder": "Versiyaları tətbiqin adını daşıyan qovluğa yığ",
+  "version_exists": "Bu tətbiq artıq var: yeni versiya digərlərinin yanına əlavə olunur"
 }

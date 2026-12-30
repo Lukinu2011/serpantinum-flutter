@@ -116,8 +116,10 @@ PluginMain {
     // Why the last creation was refused, shown in its form.
     property string createError: ""
     readonly property string organization: String(plugin ? plugin.setting("org", "com.example") : "")
-    // Folders where a new project can go.
-    readonly property var parents: folders.filter(folder => missing.indexOf(folder) < 0)
+    // What the form of a new project holds, kept while its folder is picked.
+    property string newName: ""
+    property string newPlace: ""
+    property bool newInFolder: false
     // Size in KiB of the build folder of each project.
     property var buildSizes: ({})
 
@@ -223,9 +225,18 @@ PluginMain {
     // The panel holds the keyboard: it is closed for the choice, then opened again.
     function pickFolders() {
         page = "folders";
+        pick(paths => addFolder(paths.join(";")));
+    }
+
+    function pickPlace() {
+        page = "new";
+        pick(paths => newPlace = shortPath(paths[0]));
+    }
+
+    function pick(use) {
         const started = plugin.exec(script("pick", [tr("pick_title"), tr("add")]), (code, out) => {
             const paths = pickedPaths(out);
-            if (paths.length > 0) addFolder(paths.join(";"));
+            if (paths.length > 0) use(paths);
             if (code === 127) plugin.notify("Flutter", tr("no_program", { "name": "zenity" }));
             openTab();
         });
@@ -594,45 +605,94 @@ PluginMain {
         return /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(org);
     }
 
-    function canCreate(parent, name, org) {
-        return allowed && !flutterMissing && !creating && !building && !flashing
-            && parents.indexOf(parent) >= 0 && validName(name) && validOrganization(org);
+    // The number after the highest one of this app, in all the folders.
+    function nextVersion(name) {
+        const versions = apps.map(path => parseName(baseName(path))).filter(info => info.name === name);
+        return versions.reduce((top, info) => Math.max(top, parseInt(info.version.replace(/^v/i, "")) || 0), 0) + 1;
+    }
+
+    // Where a new app goes: next to its other versions, else to the place of the form.
+    function newTarget(name) {
+        const known = groups.find(g => g.name === name);
+        return known ? { "place": parentDir(known.versions[0].folder), "sub": "" }
+            : { "place": fullPath(newPlace), "sub": newInFolder ? name : "" };
+    }
+
+    function newPath(name) {
+        const target = newTarget(name);
+        return target.place + (target.sub ? "/" + target.sub : "") + "/app_" + name + "_v" + nextVersion(name);
+    }
+
+    readonly property bool idle: allowed && !creating && !building && !flashing
+
+    function canCreate(name, org) {
+        const place = newTarget(name).place;
+        return idle && !flutterMissing && validName(name) && validOrganization(org) && place !== "" && place.indexOf(";") < 0;
+    }
+
+    function createApp(name, org) {
+        if (!canCreate(name, org)) return;
+        const target = newTarget(name);
+        const known = groups.some(g => g.name === name);
+        makeVersion(target, name, ["new", org], () => {
+            plugin.setSetting("org", org);
+            if (!known) {
+                plugin.setSetting("place", shortPath(target.place));
+                plugin.setSetting("inFolder", newInFolder);
+            }
+            newName = "";
+            if (page === "new") page = "";
+        });
+    }
+
+    // Copies the selected app to its next version.
+    function duplicate() {
+        if (!idle || app === "") return;
+        makeVersion({ "place": parentDir(app), "sub": "" }, parseName(appName).name, ["copy", app], null);
     }
 
     // The new project joins the list, the selected app stays the same.
-    function createApp(parent, name, org) {
-        if (!canCreate(parent, name, org)) return;
-        const folder = "app_" + name + "_v1";
+    function makeVersion(target, name, source, done) {
         const log = [];
+        let folder = newPath(name);
         const read = raw => {
             const line = clean(raw);
             if (line === "") return;
+            if (line.startsWith("FOLDER ")) {
+                folder = line.slice(7);
+                setBuild("creating", { "app": baseName(folder) });
+                return;
+            }
             log.push(line);
             addLog(line);
         };
         createError = "";
         buildFailed = false;
         // Its own process group, stopped as a whole by the script.
-        createJob = plugin.run(["setpriv", "--pdeathsig", "TERM", "--", "setsid"].concat(script("create", [parent, name, org])), {
+        const args = [target.place, target.sub, name, String(nextVersion(name))].concat(source);
+        createJob = plugin.run(["setpriv", "--pdeathsig", "TERM", "--", "setsid"].concat(script("create", args)), {
             "onLine": read,
             "onErrorLine": read,
             "onExit": code => {
                 createJob = null;
                 if (code === 0) {
-                    plugin.setSetting("org", org);
-                    setBuild("created", { "app": folder });
-                    if (page === "new") page = "";
-                    scan();
+                    setBuild("created", { "app": baseName(folder) });
+                    if (done) done();
+                    // A new folder of versions is searched too.
+                    if (folders.indexOf(parentDir(folder)) < 0) addFolder(parentDir(folder));
+                    else scan();
                     return;
                 }
                 if (code === 127) noteFlutter(false);
-                setBuild("create_failed", { "app": folder });
+                setBuild("create_failed", { "app": baseName(folder) });
                 createError = code === 127 ? tr("no_program", { "name": "flutter" })
-                    : code === 21 ? tr("create_exists", { "folder": shortPath(parent) + "/" + folder })
+                    : code === 22 ? tr("missing")
                     : log.slice(-3).join("\n") || buildStatus;
+                // The form shows the reason, a copy has no form.
+                if (page !== "new") plugin.notify(buildStatus, createError);
             }
         });
-        setBuild(createJob ? "creating" : "denied", { "app": folder });
+        setBuild(createJob ? "creating" : "denied", { "app": baseName(folder) });
     }
 
     function openBuilds() {
@@ -725,7 +785,11 @@ PluginMain {
     }
 
     onAppShownChanged: if (appShown && statusKey === "no_window") succeed("running")
-    onFoldersChanged: scan()
+    onFoldersChanged: {
+        // Until a location is chosen, new apps go to the first folder.
+        if (folders.length > 0 && plugin.setting("place") === undefined) newPlace = shortPath(folders[0]);
+        scan();
+    }
     onPageChanged: if (page === "builds") measureBuilds()
     onAllowedChanged: {
         if (allowed) scan();
@@ -735,6 +799,8 @@ PluginMain {
     onPluginChanged: {
         if (!plugin || compositor) return;
         createCompositor();
+        newPlace = String(plugin.setting("place", folders.length > 0 ? shortPath(folders[0]) : "~"));
+        newInFolder = plugin.setting("inFolder", false) === true;
         const size = plugin.setting("page");
         if (size && size.length === 2) resizePage(size[0], size[1], false);
         scan();
@@ -823,7 +889,8 @@ PluginMain {
         function build() { root.build(); }
         function cancelBuild() { root.cancelBuild(); }
         function flash() { root.flash(); }
-        function create(name: string, org: string) { root.createApp(root.parents[0] || "", name, org || root.organization); }
+        function create(name: string, org: string) { root.createApp(name, org || root.organization); }
+        function duplicate() { root.duplicate(); }
         function openBuilds() { root.openBuilds(); }
         function log(): string {
             root.flushLines();

@@ -78,5 +78,7 @@
   "creating": "Creazione di {app}…",
   "created": "{app} aggiunta all’elenco",
   "create_failed": "Creazione di {app} non riuscita",
-  "create_exists": "{folder} esiste già"
+  "place": "Posizione",
+  "in_folder": "Metti le versioni in una cartella con il nome dell’app",
+  "version_exists": "Questa app esiste già: la nuova versione va accanto alle altre"
 }

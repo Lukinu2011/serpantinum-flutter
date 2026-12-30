@@ -242,6 +242,13 @@ QuickActionTab {
                 icon: root.main && root.main.page === "builds" ? "󰅖" : "󰃢"
                 onClicked: root.showPage("builds")
             }
+            PluginIconButton {
+                accentColor: root.plugin.theme.surface1
+                icon: "󰆏"
+                enabled: root.main !== null && root.main.idle && root.main.app !== ""
+                opacity: enabled ? 1 : 0.4
+                onClicked: root.main.duplicate()
+            }
         }
 
         Row {
@@ -425,9 +432,22 @@ QuickActionTab {
                 PluginButton {
                     id: copyLog
                     anchors { right: clearLog.left; rightMargin: root.s(4) }
-                    text: root.tr("copy")
+                    // Shows a check mark for a moment once the messages are copied, at the same width.
+                    property real copiedWidth: 0
+                    width: copiedTimer.running ? copiedWidth : implicitWidth
+                    text: copiedTimer.running ? "" : root.tr("copy")
+                    icon: copiedTimer.running ? "󰄬" : ""
                     visible: root.plugin !== null && root.plugin.clipboard !== null
-                    onClicked: root.plugin.clipboard.copy(root.main.logLines.join("\n"))
+                    onClicked: {
+                        root.plugin.clipboard.copy(root.main.logLines.join("\n"));
+                        copiedWidth = width;
+                        copiedTimer.restart();
+                    }
+
+                    Timer {
+                        id: copiedTimer
+                        interval: 2000
+                    }
                 }
                 PluginButton {
                     id: clearLog
@@ -573,16 +593,23 @@ QuickActionTab {
         // Form of a new project.
         Rectangle {
             id: newPage
-            readonly property var parents: root.main ? root.main.parents : []
-            readonly property string folder: parents[Math.max(0, parentList.currentIndex)] || ""
-            readonly property string name: nameInput.text.trim()
+            readonly property string name: root.main ? root.main.newName.trim() : ""
             readonly property string org: orgInput.text.trim()
             readonly property bool nameOk: root.main !== null && root.main.validName(name)
             readonly property bool orgOk: root.main !== null && root.main.validOrganization(org)
+            // Another version of an app goes next to the other ones.
+            readonly property bool known: root.main !== null && root.main.groups.some(g => g.name === name)
 
             function create() {
-                if (root.main.canCreate(folder, name, org)) root.unfocusInputs();
-                root.main.createApp(folder, name, org);
+                if (root.main.canCreate(name, org)) root.unfocusInputs();
+                root.main.createApp(name, org);
+            }
+
+            // The fields are filled again after the choice of a folder, which closes the panel.
+            function fill() {
+                if (!root.main) return;
+                if (nameInput.text !== root.main.newName) nameInput.text = root.main.newName;
+                if (placeInput.text !== root.main.newPlace) placeInput.text = root.main.newPlace;
             }
 
             anchors.fill: parent
@@ -591,12 +618,18 @@ QuickActionTab {
             radius: root.plugin ? root.plugin.theme.borderRadius : 0
             onVisibleChanged: {
                 if (!visible) return;
-                nameInput.text = "";
+                fill();
                 orgInput.text = root.main.organization;
                 root.main.createError = "";
             }
             onNameChanged: if (root.main) root.main.createError = ""
-            onParentsChanged: if (parentList.currentIndex >= parents.length) parentList.currentIndex = 0
+            Component.onCompleted: fill()
+
+            Connections {
+                target: root.main
+                function onNewNameChanged() { newPage.fill(); }
+                function onNewPlaceChanged() { newPage.fill(); }
+            }
 
             MouseArea {
                 anchors.fill: parent
@@ -614,32 +647,15 @@ QuickActionTab {
                     text: root.tr("new_app")
                     font.bold: true
                 }
-                PluginText {
-                    visible: newPage.parents.length === 0
-                    width: parent.width
-                    wrapMode: Text.Wrap
-                    text: root.tr("no_folder_help")
-                }
                 Column {
-                    z: 1
-                    visible: newPage.parents.length > 0
                     width: parent.width
                     spacing: root.s(8)
 
-                    PluginDropdown {
-                        id: parentList
-                        z: 2
-                        visible: newPage.parents.length > 1
-                        width: parent.width
-                        options: newPage.parents.map(path => root.main.shortPath(path))
-                        currentIndex: 0
-                        boundsItem: root
-                        onValueChanged: index => currentIndex = index
-                    }
                     PluginInput {
                         id: nameInput
                         width: parent.width
                         placeholderText: root.tr("app_name")
+                        onTextChanged: if (root.main) root.main.newName = text
                         onAccepted: newPage.create()
                     }
                     PluginText {
@@ -662,16 +678,61 @@ QuickActionTab {
                         color: !root.plugin ? "white" : !newPage.orgOk ? root.plugin.theme.red : root.plugin.theme.subtext0
                         text: root.tr("org_help")
                     }
+                    Item {
+                        visible: !newPage.known
+                        width: parent.width
+                        height: placeButton.height
+
+                        PluginInput {
+                            id: placeInput
+                            anchors { left: parent.left; right: placeButton.left; rightMargin: root.s(4) }
+                            height: placeButton.height
+                            placeholderText: root.tr("place")
+                            onTextChanged: if (root.main) root.main.newPlace = text
+                            onAccepted: newPage.create()
+                        }
+                        PluginButton {
+                            id: placeButton
+                            anchors.right: parent.right
+                            text: root.tr("browse")
+                            onClicked: root.main.pickPlace()
+                        }
+                    }
+                    Item {
+                        visible: !newPage.known
+                        width: parent.width
+                        height: Math.max(inFolderText.height, inFolder.height)
+
+                        PluginText {
+                            id: inFolderText
+                            anchors { left: parent.left; right: inFolder.left; rightMargin: root.s(8); verticalCenter: parent.verticalCenter }
+                            wrapMode: Text.Wrap
+                            text: root.tr("in_folder")
+                        }
+                        PluginSwitch {
+                            id: inFolder
+                            anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+                            Binding on checked { value: root.main !== null && root.main.newInFolder }
+                            onToggled: value => root.main.newInFolder = value
+                        }
+                    }
+                    PluginText {
+                        visible: newPage.known
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        text: root.tr("version_exists")
+                    }
                     PluginText {
                         width: parent.width
                         elide: Text.ElideMiddle
                         textFormat: Text.PlainText
                         visible: newPage.nameOk
-                        text: root.main ? root.main.shortPath(newPage.folder) + "/app_" + newPage.name + "_v1" : ""
+                        color: root.plugin ? root.plugin.theme.subtext0 : "white"
+                        text: visible ? root.main.shortPath(root.main.newPath(newPage.name)) : ""
                     }
                     PluginButton {
                         text: root.main && root.main.creating ? root.tr("creating", { "app": newPage.name }) : root.tr("create")
-                        enabled: root.main !== null && root.main.canCreate(newPage.folder, newPage.name, newPage.org)
+                        enabled: root.main !== null && root.main.canCreate(newPage.name, newPage.org)
                         opacity: enabled ? 1 : 0.4
                         onClicked: newPage.create()
                     }
