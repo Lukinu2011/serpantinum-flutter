@@ -330,11 +330,11 @@ PluginMain {
     }
 
     function reload() {
-        send("r", "Reload…");
+        send("r", tr("reloading"));
     }
 
     function restart() {
-        send("R", "Restart…");
+        send("R", tr("restarting"));
     }
 
     function readLine(raw) {

@@ -57,5 +57,11 @@
   "set_autostart_text": "Nếu tắt, ứng dụng chạy bằng nút Chạy",
   "no_program": "Chưa cài đặt {name}",
   "flash_signature": "{app} trên điện thoại được ký bằng khóa khác",
-  "flash_signature_text": "Android từ chối thay thế. Hãy gỡ ứng dụng khỏi điện thoại trước: việc này xóa dữ liệu của nó ở đó"
+  "flash_signature_text": "Android từ chối thay thế. Hãy gỡ ứng dụng khỏi điện thoại trước: việc này xóa dữ liệu của nó ở đó",
+  "reload": "Tải lại",
+  "restart": "Khởi động lại",
+  "reloading": "Đang tải lại…",
+  "restarting": "Đang khởi động lại…",
+  "build_apk": "Build APK",
+  "flash": "Cài lên điện thoại"
 }

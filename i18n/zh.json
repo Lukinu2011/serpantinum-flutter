@@ -57,5 +57,11 @@
   "set_autostart_text": "关闭时，用“运行”按钮启动应用",
   "no_program": "未安装 {name}",
   "flash_signature": "手机上的 {app} 使用了其他密钥签名",
-  "flash_signature_text": "Android 拒绝替换。请先从手机上卸载：这会删除手机上的应用数据"
+  "flash_signature_text": "Android 拒绝替换。请先从手机上卸载：这会删除手机上的应用数据",
+  "reload": "重载",
+  "restart": "重启",
+  "reloading": "正在重载…",
+  "restarting": "正在重启…",
+  "build_apk": "构建 APK",
+  "flash": "安装到手机"
 }

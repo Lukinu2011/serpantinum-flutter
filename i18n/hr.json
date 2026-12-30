@@ -57,5 +57,11 @@
   "set_autostart_text": "Inače se aplikacija pokreće gumbom Pokreni",
   "no_program": "{name} nije instaliran",
   "flash_signature": "{app} na telefonu potpisana je drugim ključem",
-  "flash_signature_text": "Android je odbija zamijeniti. Najprije je deinstalirajte s telefona: to ondje briše njezine podatke"
+  "flash_signature_text": "Android je odbija zamijeniti. Najprije je deinstalirajte s telefona: to ondje briše njezine podatke",
+  "reload": "Ponovno učitaj",
+  "restart": "Ponovno pokreni",
+  "reloading": "Ponovno učitavanje…",
+  "restarting": "Ponovno pokretanje…",
+  "build_apk": "Izgradi APK",
+  "flash": "Instaliraj na mobitel"
 }

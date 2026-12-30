@@ -184,13 +184,13 @@ QuickActionTab {
             spacing: root.s(4)
 
             PluginButton {
-                text: "Reload"
+                text: root.tr("reload")
                 enabled: root.main !== null && root.main.ready
                 opacity: enabled ? 1 : 0.4
                 onClicked: root.main.reload()
             }
             PluginButton {
-                text: "Restart"
+                text: root.tr("restart")
                 enabled: root.main !== null && root.main.ready
                 opacity: enabled ? 1 : 0.4
                 onClicked: root.main.restart()
@@ -200,10 +200,12 @@ QuickActionTab {
                 onClicked: root.main.running ? root.main.stop() : root.main.start()
             }
             PluginIconButton {
+                accentColor: root.plugin.theme.surface1
                 icon: root.main && root.main.page === "log" ? "󰅖" : "󰆍"
                 onClicked: root.showPage("log")
             }
             PluginIconButton {
+                accentColor: root.plugin.theme.surface1
                 icon: root.main && root.main.page === "folders" ? "󰅖" : "󰉋"
                 onClicked: root.showPage("folders")
             }
@@ -214,22 +216,24 @@ QuickActionTab {
             spacing: root.s(4)
 
             PluginButton {
-                text: root.main && root.main.building ? root.tr("cancel") : "Build APK"
+                text: root.main && root.main.building ? root.tr("cancel") : root.tr("build_apk")
                 enabled: root.main !== null && !root.main.flashing
                 opacity: enabled ? 1 : 0.4
                 onClicked: root.main.building ? root.main.cancelBuild() : root.main.build()
             }
             PluginButton {
-                text: "Flash"
+                text: root.tr("flash")
                 enabled: root.main !== null && !root.main.building && !root.main.flashing
                 opacity: enabled ? 1 : 0.4
                 onClicked: root.main.flash()
             }
             PluginIconButton {
+                accentColor: root.plugin.theme.surface1
                 icon: "󰝰"
                 onClicked: root.main.openBuilds()
             }
             PluginIconButton {
+                accentColor: root.plugin.theme.surface1
                 icon: root.main && root.main.page === "builds" ? "󰅖" : "󰃢"
                 onClicked: root.showPage("builds")
             }
@@ -271,6 +275,7 @@ QuickActionTab {
                 onTriggered: root.main.resizePage(root.pageWidth, value, true)
             }
             PluginIconButton {
+                accentColor: root.plugin.theme.surface1
                 icon: "󰑵"
                 onClicked: root.main.resizePage(root.pageHeight, root.pageWidth, true)
             }

@@ -63,6 +63,10 @@ Item {
     }
 
     // Removes only its own shortcut: a reloaded plugin may have added a new one already.
-    Component.onDestruction: Quickshell.execDetached(["hyprctl", "eval",
-        `if _G.lukinu_flutter and _G.lukinu_flutter.id == "${instanceId}" then ${removeLua} end`])
+    Component.onDestruction: {
+        // While busy, a first shortcut may be on its way without being in lastKeys yet.
+        if ((lastKeys === "" && !busy) || !plugin || !plugin.permissions.has("exec")) return;
+        Quickshell.execDetached(["hyprctl", "eval",
+            `if _G.lukinu_flutter and _G.lukinu_flutter.id == "${instanceId}" then ${removeLua} end`]);
+    }
 }

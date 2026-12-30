@@ -57,5 +57,11 @@
   "set_autostart_text": "Jika nonaktif, aplikasi dimulai dengan tombol Jalankan",
   "no_program": "{name} belum terpasang",
   "flash_signature": "{app} di ponsel ditandatangani dengan kunci lain",
-  "flash_signature_text": "Android menolak menggantinya. Copot dulu dari ponsel: ini menghapus datanya di sana"
+  "flash_signature_text": "Android menolak menggantinya. Copot dulu dari ponsel: ini menghapus datanya di sana",
+  "reload": "Muat ulang",
+  "restart": "Mulai ulang",
+  "reloading": "Memuat ulang…",
+  "restarting": "Memulai ulang…",
+  "build_apk": "Buat APK",
+  "flash": "Pasang ke ponsel"
 }

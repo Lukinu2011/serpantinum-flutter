@@ -57,5 +57,11 @@
   "set_autostart_text": "Altrimenti l’app parte con il pulsante Avvia",
   "no_program": "{name} non è installato",
   "flash_signature": "{app} sul telefono è firmata con un’altra chiave",
-  "flash_signature_text": "Android rifiuta di sostituirla. Disinstallala prima dal telefono: questo ne cancella i dati"
+  "flash_signature_text": "Android rifiuta di sostituirla. Disinstallala prima dal telefono: questo ne cancella i dati",
+  "reload": "Ricarica",
+  "restart": "Riavvia",
+  "reloading": "Ricaricamento…",
+  "restarting": "Riavvio…",
+  "build_apk": "Crea APK",
+  "flash": "Installa sul telefono"
 }

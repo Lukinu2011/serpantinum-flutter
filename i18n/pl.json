@@ -57,5 +57,11 @@
   "set_autostart_text": "W przeciwnym razie aplikację uruchamia przycisk Uruchom",
   "no_program": "{name} nie jest zainstalowany",
   "flash_signature": "{app} w telefonie jest podpisana innym kluczem",
-  "flash_signature_text": "Android nie pozwala jej zastąpić. Najpierw odinstaluj ją z telefonu: to usunie tam jej dane"
+  "flash_signature_text": "Android nie pozwala jej zastąpić. Najpierw odinstaluj ją z telefonu: to usunie tam jej dane",
+  "reload": "Przeładuj",
+  "restart": "Uruchom ponownie",
+  "reloading": "Przeładowywanie…",
+  "restarting": "Ponowne uruchamianie…",
+  "build_apk": "Zbuduj APK",
+  "flash": "Zainstaluj na telefonie"
 }

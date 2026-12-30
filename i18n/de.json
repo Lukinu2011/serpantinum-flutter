@@ -57,5 +57,11 @@
   "set_autostart_text": "Sonst startet die App mit der Schaltfläche Starten",
   "no_program": "{name} ist nicht installiert",
   "flash_signature": "{app} ist auf dem Handy mit einem anderen Schlüssel signiert",
-  "flash_signature_text": "Android ersetzt die App nicht. Deinstalliere sie zuerst auf dem Handy: Das löscht dort ihre Daten"
+  "flash_signature_text": "Android ersetzt die App nicht. Deinstalliere sie zuerst auf dem Handy: Das löscht dort ihre Daten",
+  "reload": "Neu laden",
+  "restart": "Neu starten",
+  "reloading": "Wird neu geladen…",
+  "restarting": "Wird neu gestartet…",
+  "build_apk": "APK bauen",
+  "flash": "Aufs Handy"
 }

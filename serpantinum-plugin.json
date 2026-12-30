@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "lukinu.flutter",
   "name": "Flutter",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "authors": [
     "Lukinu"
   ],
@@ -16,7 +16,7 @@
   "description": "@description",
   "api": 1,
   "serpantinum": ">=2.8.3",
-  "icon": "e7dd",
+  "icon": "\ue7dd",
   "main": "Main.qml",
   "i18n": "i18n",
   "permissions": [

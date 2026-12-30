@@ -57,5 +57,11 @@
   "set_autostart_text": "Si no, la app se inicia con el botón Ejecutar",
   "no_program": "{name} no está instalado",
   "flash_signature": "{app} está firmada con otra clave en el teléfono",
-  "flash_signature_text": "Android no permite reemplazarla. Desinstálala primero del teléfono: esto borra allí sus datos"
+  "flash_signature_text": "Android no permite reemplazarla. Desinstálala primero del teléfono: esto borra allí sus datos",
+  "reload": "Recargar",
+  "restart": "Reiniciar",
+  "reloading": "Recargando…",
+  "restarting": "Reiniciando…",
+  "build_apk": "Compilar APK",
+  "flash": "Instalar en el móvil"
 }

@@ -57,5 +57,11 @@
   "set_autostart_text": "Kapalıyken uygulama Çalıştır düğmesiyle başlar",
   "no_program": "{name} yüklü değil",
   "flash_signature": "{app} telefonda başka bir anahtarla imzalı",
-  "flash_signature_text": "Android değiştirmeyi reddediyor. Önce telefondan kaldır: bu, oradaki verilerini siler"
+  "flash_signature_text": "Android değiştirmeyi reddediyor. Önce telefondan kaldır: bu, oradaki verilerini siler",
+  "reload": "Yenile",
+  "restart": "Yeniden başlat",
+  "reloading": "Yenileniyor…",
+  "restarting": "Yeniden başlatılıyor…",
+  "build_apk": "APK derle",
+  "flash": "Telefona yükle"
 }

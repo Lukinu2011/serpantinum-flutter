@@ -57,5 +57,11 @@
   "set_autostart_text": "オフの場合は「実行」ボタンで起動します",
   "no_program": "{name} がインストールされていません",
   "flash_signature": "スマホの {app} は別のキーで署名されています",
-  "flash_signature_text": "Android は置き換えを拒否します。先にスマホからアンインストールしてください。スマホ内のデータは削除されます"
+  "flash_signature_text": "Android は置き換えを拒否します。先にスマホからアンインストールしてください。スマホ内のデータは削除されます",
+  "reload": "リロード",
+  "restart": "再起動",
+  "reloading": "リロード中…",
+  "restarting": "再起動中…",
+  "build_apk": "APK をビルド",
+  "flash": "端末にインストール"
 }

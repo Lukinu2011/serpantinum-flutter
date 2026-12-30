@@ -81,11 +81,11 @@ Les versions d'une même application sont réunies, même si elles sont dans des
 
 | Bouton | Effet |
 |---|---|
-| **Reload** | Applique tes modifications en gardant l'état de l'app |
-| **Restart** | Redémarre l'app avec tes modifications |
+| **Recharger** | Applique tes modifications en gardant l'état de l'app |
+| **Redémarrer** | Redémarre l'app avec tes modifications |
 | **Lancer** / **Stop** | Démarre ou arrête l'app |
-| **Build APK** / **Annuler** | Crée `build/<dossier de l'app>.apk`, à côté du dossier de l'app, ou annule le build |
-| **Flash** | Installe l'app sur le téléphone branché en USB et l'ouvre. L'APK est d'abord créé s'il manque ou si le code a changé |
+| **Créer l'APK** / **Annuler** | Crée `build/<dossier de l'app>.apk`, à côté du dossier de l'app, ou annule le build |
+| **Flasher** | Installe l'app sur le téléphone branché en USB et l'ouvre. L'APK est d'abord créé s'il manque ou si le code a changé |
 | Terminal | Affiche les messages de Flutter, de l'app et des builds |
 | Dossier | Gère les dossiers et le raccourci clavier |
 | Dossier ouvert | Ouvre le dossier des APK dans ski, ou dans le gestionnaire de fichiers par défaut |
@@ -95,7 +95,7 @@ Pour changer la taille de la page, choisis un format, saisis la largeur et la ha
 
 L'app continue de tourner quand tu fermes l'onglet. Une seule app tourne à la fois : en lancer une ferme les autres.
 
-Pour **Flash**, active le débogage USB dans les options pour développeurs du téléphone, branche-le en USB et accepte le message sur son écran. Si l'app du téléphone est signée avec une autre clé de débogage de ton ordinateur, c'est cette clé qui sert. Si elle est signée avec une clé inconnue, Android refuse la mise à jour : rien n'est désinstallé à ta place.
+Pour **Flasher**, active le débogage USB dans les options pour développeurs du téléphone, branche-le en USB et accepte le message sur son écran. Si l'app du téléphone est signée avec une autre clé de débogage de ton ordinateur, c'est cette clé qui sert. Si elle est signée avec une clé inconnue, Android refuse la mise à jour : rien n'est désinstallé à ta place.
 
 ## Bon à savoir
 
