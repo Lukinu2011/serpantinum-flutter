@@ -13,7 +13,7 @@ Item {
     property bool busy: false
     property bool again: false
 
-    readonly property string token: String(Date.now()) + Math.floor(Math.random() * 1e6)
+    readonly property string instanceId: String(Date.now()) + Math.floor(Math.random() * 1e6)
     readonly property string removeLua: "if _G.lukinu_flutter then pcall(function() _G.lukinu_flutter.bind:remove() end) _G.lukinu_flutter = nil end"
 
     // reason: "shortcut_taken" or "shortcut_invalid"
@@ -31,7 +31,7 @@ Item {
             refused("shortcut_invalid", wanted, lastKeys);
             return;
         }
-        const add = wanted === "" ? "" : `_G.lukinu_flutter = { id = "${token}", bind = hl.bind("${wanted}", `
+        const add = wanted === "" ? "" : `_G.lukinu_flutter = { id = "${instanceId}", bind = hl.bind("${wanted}", `
             + `hl.dsp.exec_cmd("serpantinum plugin ipc lukinu.flutter toggle"), { description = "Flutter (lukinu.flutter)" }) }`;
         busy = plugin.exec(["sh", plugin.path + "/scripts/bind.sh", removeLua, add], code => {
             busy = false;
@@ -64,5 +64,5 @@ Item {
 
     // Removes only its own shortcut: a reloaded plugin may have added a new one already.
     Component.onDestruction: Quickshell.execDetached(["hyprctl", "eval",
-        `if _G.lukinu_flutter and _G.lukinu_flutter.id == "${token}" then ${removeLua} end`])
+        `if _G.lukinu_flutter and _G.lukinu_flutter.id == "${instanceId}" then ${removeLua} end`])
 }
