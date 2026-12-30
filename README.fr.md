@@ -1,0 +1,146 @@
+# Flutter
+
+[English](README.md)
+
+Lance, recharge et compile tes applications Flutter sans quitter le bureau, dans un onglet des actions rapides de [Serpantinum](https://github.com/ilyamiro/serpantinum).
+
+![Flutter](preview.png)
+
+- L'app tourne dans le panneau, à la taille d'un téléphone, d'une tablette ou d'un ordinateur
+- Rechargement et redémarrage en un clic, avec les messages de l'app à portée de main
+- Trouve les projets dans tes dossiers et regroupe leurs versions
+- Crée l'APK, l'installe sur ton téléphone en USB et l'ouvre
+- Montre la place prise par les builds et les nettoie
+
+## Ce qu'il faut
+
+- Serpantinum 2.8.3 ou plus récent
+- `flutter` accessible dans le `PATH`, avec la prise en charge de Linux (et d'Android pour créer des APK)
+- Le module Qt Wayland Compositor (paquet `qt6-wayland` sur Arch Linux)
+- [ski](https://github.com/ilyamiro/Ski) pour le bouton **Parcourir…**, ou `zenity` s'il n'est pas installé
+- `jq` et Hyprland, seulement pour le raccourci et pour reprendre la disposition du clavier
+- `adb`, seulement pour **Flash**
+- `setpriv` et `setsid`, de `util-linux`, déjà présents sur la plupart des systèmes
+
+Il demande deux permissions : exécuter des programmes, pour lancer tout cela, et le presse-papiers, pour le bouton **Copier** des messages.
+
+## Installer
+
+```sh
+serpantinum plugin install Lukinu2011/serpantinum-flutter
+```
+
+Pour le mettre à jour ou le supprimer :
+
+```sh
+serpantinum plugin update lukinu.flutter
+serpantinum plugin remove lukinu.flutter
+```
+
+## Langues
+
+Le plugin suit la langue de Serpantinum, qui est celle du système par défaut. Il est traduit dans les 26 langues de Serpantinum. Pour toute autre langue, il s'affiche en anglais. La plupart des traductions ont été faites avec une IA et n'ont pas été relues : les corrections sont les bienvenues dans `i18n`.
+
+## Choisir les dossiers
+
+Dans l'onglet Flutter, clique sur le bouton dossier. Tu peux y mettre autant de dossiers que tu veux :
+
+- **Parcourir…** ouvre le sélecteur de ski, où tu peux choisir plusieurs dossiers à la fois ;
+- le champ permet de taper un chemin, puis **Ajouter** ;
+- la croix retire un dossier de la liste, sans rien supprimer sur le disque.
+
+La même liste se trouve dans les réglages du plugin, sous **Dossiers des applications**, avec un point-virgule entre les dossiers :
+
+```text
+~/Apps; ~/Projets; /mnt/disque/Mes apps
+```
+
+Le plugin regarde les dossiers placés directement dans chacun d'eux, sans descendre plus bas. Un projet est reconnu s'il contient :
+
+- un `pubspec.yaml` qui utilise Flutter ;
+- un fichier `lib/main.dart`.
+
+### Noms et versions
+
+Un dossier nommé `app_<nom>_<version>` est rangé sous le nom de l'application :
+
+| Dossier | Application | Version |
+|---|---|---|
+| `app_notes_v2` | notes | v2 |
+| `app_notes_v1` | notes | v1 |
+| `app_mon_jeu_1.2` | mon_jeu | 1.2 |
+| `calculatrice` | calculatrice | aucune |
+
+Les versions d'une même application sont réunies, même si elles sont dans des dossiers différents. Si une version existe à deux endroits, son dossier est indiqué entre parenthèses.
+
+## Utiliser
+
+1. Ouvre les actions rapides, puis l'onglet **Flutter**. Clique sur **Lancer**. Un réglage permet de démarrer l'app dès l'ouverture de l'onglet.
+2. Choisis l'application dans le premier menu. Si elle a plusieurs versions, un second menu apparaît à côté.
+3. Utilise les boutons :
+
+| Bouton | Effet |
+|---|---|
+| **Reload** | Applique tes modifications en gardant l'état de l'app |
+| **Restart** | Redémarre l'app avec tes modifications |
+| **Lancer** / **Stop** | Démarre ou arrête l'app |
+| **Build APK** / **Annuler** | Crée `build/<dossier de l'app>.apk`, à côté du dossier de l'app, ou annule le build |
+| **Flash** | Installe l'app sur le téléphone branché en USB et l'ouvre. L'APK est d'abord créé s'il manque ou si le code a changé |
+| Terminal | Affiche les messages de Flutter, de l'app et des builds |
+| Dossier | Gère les dossiers et le raccourci clavier |
+| Dossier ouvert | Ouvre le dossier des APK dans ski, ou dans le gestionnaire de fichiers par défaut |
+| Balai | Affiche la place prise par les builds et les nettoie, en deux clics. Flutter les recrée au besoin ; les APK sont conservés |
+
+Pour changer la taille de la page, choisis un format, saisis la largeur et la hauteur, ou fais glisser le coin du panneau. Un double-clic sur ce coin remet la taille à 400 × 700.
+
+L'app continue de tourner quand tu fermes l'onglet. Une seule app tourne à la fois : en lancer une ferme les autres.
+
+Pour **Flash**, active le débogage USB dans les options pour développeurs du téléphone, branche-le en USB et accepte le message sur son écran.
+
+## Bon à savoir
+
+- Dans le panneau, l'app tourne comme une app Linux : le projet a besoin d'un dossier `linux` (`flutter create --platforms=linux .` l'ajoute), et les plugins réservés à Android ou iOS n'y marchent pas. **Flash** montre le résultat réel sur le téléphone.
+- Elle est dessinée par le processeur, pas par la carte graphique : les grosses animations sont plus lentes que sur un téléphone.
+- Le premier lancement et le premier build d'un projet peuvent prendre quelques minutes.
+
+## Raccourci clavier
+
+Il n'y en a pas au départ. Pour en choisir un, clique sur le bouton dossier de l'onglet, puis sur le bouton à côté de **Raccourci clavier**, et appuie sur les touches. La croix retire le raccourci. Tu peux aussi l'écrire dans les réglages du plugin, par exemple `SUPER + SHIFT + F` : appuie sur Entrée pour enregistrer. Une notification te prévient si le raccourci est invalide ou déjà pris.
+
+Il faut Hyprland avec une configuration en Lua. Avec un autre compositeur, associe cette commande à une touche dans sa configuration :
+
+```sh
+serpantinum plugin ipc lukinu.flutter toggle
+```
+
+## Autres commandes
+
+Elles s'écrivent toutes `serpantinum plugin ipc lukinu.flutter <commande>` :
+
+| Commande | Effet |
+|---|---|
+| `open`, `close`, `toggle` | Ouvre ou ferme l'onglet |
+| `shortcut <touches>` | Change le raccourci clavier |
+| `autostart <true ou false>` | Lance l'app à l'ouverture de l'onglet |
+| `start`, `stop` | Démarre ou arrête l'app |
+| `reload`, `restart` | Recharge ou redémarre l'app |
+| `build`, `cancelBuild` | Crée l'APK, ou l'annule |
+| `flash` | Installe l'app sur le téléphone |
+| `openBuilds` | Ouvre le dossier des APK |
+| `log` | Affiche les messages |
+| `folders` | Liste les dossiers parcourus |
+| `showPage <page>` | Ouvre l'onglet sur `folders`, `log`, `builds` ou `app` |
+| `pickFolders` | Ouvre le sélecteur de dossiers |
+| `addFolder <dossier>`, `removeFolder <dossier>` | Ajoute ou retire un dossier |
+| `apps` | Liste les projets trouvés |
+| `select <dossier>` | Choisit un projet par son nom de dossier ou son chemin |
+| `size <largeur> <hauteur>` | Change la taille de la page |
+| `status` | Affiche l'état actuel |
+
+## À propos
+
+Fait par Lukinu avec l'aide de Claude, une IA d'Anthropic.
+
+## Licence
+
+[MIT](LICENSE)

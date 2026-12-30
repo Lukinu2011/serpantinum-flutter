@@ -1,0 +1,146 @@
+# Flutter
+
+[Français](README.fr.md)
+
+Run, reload and build your Flutter apps without leaving the desktop, in a quick actions tab of [Serpantinum](https://github.com/ilyamiro/serpantinum).
+
+![Flutter](preview.png)
+
+- The app runs inside the panel, at the size of a phone, a tablet or a computer
+- Reload and restart in one click, with the messages of the app at hand
+- Finds the projects in your folders and groups their versions
+- Builds the APK, installs it on your phone over USB and opens it
+- Shows the space used by the builds and cleans them
+
+## Requirements
+
+- Serpantinum 2.8.3 or newer
+- `flutter` in the `PATH`, with Linux support (and Android to build APKs)
+- The Qt Wayland Compositor module (package `qt6-wayland` on Arch Linux)
+- [ski](https://github.com/ilyamiro/Ski) for the **Browse…** button, or `zenity` if ski is not installed
+- `jq` and Hyprland, only for the keyboard shortcut and to reuse your keyboard layout
+- `adb`, only for **Flash**
+- `setpriv` and `setsid`, from `util-linux`, already there on most systems
+
+It asks for two permissions: running programs, to start all of these, and the clipboard, for the **Copy** button of the messages.
+
+## Install
+
+```sh
+serpantinum plugin install Lukinu2011/serpantinum-flutter
+```
+
+To update it or remove it:
+
+```sh
+serpantinum plugin update lukinu.flutter
+serpantinum plugin remove lukinu.flutter
+```
+
+## Languages
+
+The plugin follows the language of Serpantinum, which is the system language by default. It is translated into the 26 languages of Serpantinum. For any other language, it is shown in English. Most translations were made with an AI and not checked by a native speaker: corrections are welcome in `i18n`.
+
+## Choose the folders
+
+In the Flutter tab, click the folder button. You can add as many folders as you want:
+
+- **Browse…** opens the ski picker, where you can choose several folders at once;
+- the field lets you type a path, then click **Add**;
+- the cross removes a folder from the list, without deleting anything on the disk.
+
+The same list is in the settings of the plugin, under **Application folders**, with a semicolon between folders:
+
+```text
+~/Apps; ~/Projects; /mnt/disk/My apps
+```
+
+The plugin looks at the folders placed directly inside each of them, and no deeper. A project is recognized if it has:
+
+- a `pubspec.yaml` that uses Flutter;
+- a `lib/main.dart` file.
+
+### Names and versions
+
+A folder named `app_<name>_<version>` is listed under the name of the app:
+
+| Folder | App | Version |
+|---|---|---|
+| `app_notes_v2` | notes | v2 |
+| `app_notes_v1` | notes | v1 |
+| `app_my_game_1.2` | my_game | 1.2 |
+| `calculator` | calculator | none |
+
+The versions of an app are grouped, even when they are in different folders. If a version exists twice, its folder is shown in parentheses.
+
+## Use
+
+1. Open the quick actions, then the **Flutter** tab. Click **Run**. A setting starts the app as soon as the tab opens.
+2. Choose the app in the first menu. If it has several versions, a second menu appears next to it.
+3. Use the buttons:
+
+| Button | Effect |
+|---|---|
+| **Reload** | Applies your changes and keeps the state of the app |
+| **Restart** | Restarts the app with your changes |
+| **Run** / **Stop** | Starts or stops the app |
+| **Build APK** / **Cancel** | Creates `build/<app folder>.apk`, next to the app folder, or cancels the build |
+| **Flash** | Installs the app on the phone connected by USB and opens it. The APK is built first if it is missing or if the code has changed |
+| Terminal | Shows the messages of Flutter, the app and the builds |
+| Folder | Manages the folders and the keyboard shortcut |
+| Open folder | Opens the folder of the APKs in ski, or in the default file manager |
+| Broom | Shows the space used by the builds and cleans them, in two clicks. Flutter creates them again when needed; the APKs are kept |
+
+To change the size of the page, choose a format, type the width and the height, or drag the corner of the panel. Double-click that corner to go back to 400 × 700.
+
+The app keeps running when you close the tab. Only one app runs at a time: starting one closes the others.
+
+For **Flash**, turn on USB debugging in the developer options of the phone, connect it by USB, and accept the message on its screen.
+
+## Good to know
+
+- In the panel, the app runs as a Linux app: the project needs a `linux` folder (`flutter create --platforms=linux .` adds it), and plugins made only for Android or iOS do not work there. **Flash** shows the real thing on the phone.
+- It is drawn by the processor, not the graphics card: heavy animations are slower than on a phone.
+- The first run and the first build of a project can take a few minutes.
+
+## Keyboard shortcut
+
+There is none at first. To choose one, click the folder button in the tab, then the button next to **Keyboard shortcut**, and press the keys. The cross removes the shortcut. You can also type it in the settings of the plugin, for example `SUPER + SHIFT + F`: press Enter to save. A notification tells you if the shortcut is invalid or already used.
+
+This needs Hyprland with a Lua configuration. With another compositor, bind this command in its configuration:
+
+```sh
+serpantinum plugin ipc lukinu.flutter toggle
+```
+
+## Other commands
+
+They are all written `serpantinum plugin ipc lukinu.flutter <command>`:
+
+| Command | Effect |
+|---|---|
+| `open`, `close`, `toggle` | Opens or closes the tab |
+| `shortcut <keys>` | Changes the keyboard shortcut |
+| `autostart <true or false>` | Runs the app when the tab opens |
+| `start`, `stop` | Starts or stops the app |
+| `reload`, `restart` | Reloads or restarts the app |
+| `build`, `cancelBuild` | Creates the APK, or cancels it |
+| `flash` | Installs the app on the phone |
+| `openBuilds` | Opens the folder of the APKs |
+| `log` | Prints the messages |
+| `folders` | Lists the folders searched |
+| `showPage <page>` | Opens the tab on `folders`, `log`, `builds`, or `app` |
+| `pickFolders` | Opens the folder picker |
+| `addFolder <folder>`, `removeFolder <folder>` | Adds or removes a folder |
+| `apps` | Lists the projects found |
+| `select <folder>` | Selects a project by its folder name or its path |
+| `size <width> <height>` | Changes the size of the page |
+| `status` | Shows the current state |
+
+## About
+
+Made by Lukinu with the help of Claude, an AI by Anthropic.
+
+## License
+
+[MIT](LICENSE)

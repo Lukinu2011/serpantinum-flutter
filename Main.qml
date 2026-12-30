@@ -1,0 +1,673 @@
+import QtQuick
+import Quickshell
+import qs.sdk
+
+// Runs `flutter run` and receives the window of the app in a small Wayland compositor.
+PluginMain {
+    id: root
+
+    readonly property bool allowed: plugin !== null && plugin.permissions.has("exec")
+
+    // Folders to search, separated by semicolons in the setting.
+    readonly property string folderSetting: String(plugin ? plugin.setting("folder", "") : "")
+    readonly property var folders: {
+        const list = folderSetting.split(";").map(fullPath).filter(path => path !== "");
+        return list.filter((path, i) => list.indexOf(path) === i);
+    }
+    // Folders of the setting that do not exist.
+    property var missing: []
+
+    // Full paths of the projects found, by name, then from the newest version to the oldest.
+    property var apps: []
+    property bool scanned: false
+    property bool scanning: false
+    property bool scanAgain: false
+    // One entry per app: { name, versions: [{ label, folder }] }.
+    readonly property var groups: {
+        const list = [];
+        for (const folder of apps) {
+            const info = parseName(baseName(folder));
+            let group = list.find(g => g.name === info.name);
+            if (!group) list.push(group = { "name": info.name, "versions": [] });
+            group.versions.push({ "label": info.version || tr("no_version"), "folder": folder });
+        }
+        // The same version in two places: say which one, with the full path if needed.
+        for (const group of list) {
+            for (const place of [path => baseName(parentDir(path)), parentDir]) {
+                const labels = group.versions.map(v => v.label);
+                const same = group.versions.filter(v => labels.filter(label => label === v.label).length > 1);
+                for (const v of same) v.label = (parseName(baseName(v.folder)).version || tr("no_version")) + " (" + place(v.folder) + ")";
+            }
+        }
+        return list;
+    }
+    readonly property var group: groups.find(g => g.versions.some(v => v.folder === app)) || null
+
+    // The selected project.
+    property string app: ""
+    readonly property string appName: baseName(app)
+
+    // Tabs on screen now, one per monitor at most.
+    property var shownTabs: []
+    readonly property bool tabShown: shownTabs.length > 0
+
+    function noteTab(tab, shown) {
+        const others = shownTabs.filter(other => other && other !== tab);
+        shownTabs = shown ? others.concat([tab]) : others;
+    }
+
+    // Page shown instead of the app: "folders", "log", "builds", or empty.
+    property string page: ""
+
+    // The app that runs.
+    property var flutterJob: null
+    // The app starts once the other ones are closed.
+    property bool launching: false
+    readonly property bool running: launching || flutterJob !== null
+    property bool relaunch: false
+    property bool ready: false
+    property bool failed: false
+    // False once the user has stopped the app: opening the tab does not start it again.
+    property bool wanted: true
+    property string statusKey: "stopped"
+    property var statusArgs: ({})
+    readonly property string status: tr(statusKey, statusArgs)
+    // Shown in place of the app when something failed.
+    property var lines: []
+    // Messages of Flutter, the app, the builds and the installation.
+    property var logLines: []
+
+    // Size of the page of the app, in logical pixels.
+    property int pageWidth: 400
+    property int pageHeight: 700
+
+    // Unique name: Qt stops the whole shell if the socket exists already.
+    readonly property string socket: "serp-flutter-" + Date.now() + "-" + Math.floor(Math.random() * 1e6)
+    // Outlives the plugin for a moment, see onUnloading.
+    property var compositor: null
+    readonly property var shellSurface: compositor ? compositor.shellSurface : null
+    // False when the plugin is turned off: the tab lets go of the app.
+    property bool alive: true
+
+    // Build of the APK, then its installation.
+    property var buildJob: null
+    property var flashJob: null
+    readonly property bool building: buildJob !== null
+    readonly property bool flashing: flashJob !== null
+    property string buildProject: ""
+    property bool flashAfterBuild: false
+    property bool buildFailed: false
+    property string buildKey: ""
+    property var buildArgs: ({})
+    readonly property string buildStatus: buildKey === "" ? "" : tr(buildKey, buildArgs)
+    // Size in KiB of the build folder of each project.
+    property var buildSizes: ({})
+
+    readonly property bool canBind: plugin !== null && plugin.shell.compositor === "hyprland"
+    readonly property string shortcut: normalizeShortcut(String(plugin ? plugin.setting("shortcut", "") : ""))
+    // True while the tab waits for the keys of the new shortcut.
+    property bool recording: false
+
+    // Text in the language of the shell, else in English.
+    function tr(key, args) {
+        const text = plugin ? plugin.t(key) : key;
+        return text.replace(/\{(\w+)\}/g, (all, name) => args && args[name] !== undefined ? args[name] : all);
+    }
+
+    function script(name, args) {
+        return ["sh", plugin.path + "/scripts/" + name + ".sh"].concat(args || []);
+    }
+
+    function addLog(line) {
+        logLines = logLines.concat([line]).slice(-500);
+    }
+
+    // Without colors and spaces at the end.
+    function clean(raw) {
+        return raw.replace(/\x1b\[[0-9;]*m/g, "").replace(/\s+$/, "");
+    }
+
+    // ---- Paths and names
+
+    function fullPath(path) {
+        const home = Quickshell.env("HOME");
+        const text = path.trim().replace(/^~(?=\/|$)/, home).replace(/\/+$/, "");
+        return text === "" || text.startsWith("/") ? text : home + "/" + text;
+    }
+
+    function shortPath(path) {
+        const home = Quickshell.env("HOME");
+        return path === home || path.startsWith(home + "/") ? "~" + path.slice(home.length) : path;
+    }
+
+    function baseName(path) {
+        return path.slice(path.lastIndexOf("/") + 1);
+    }
+
+    function parentDir(path) {
+        return path.slice(0, path.lastIndexOf("/"));
+    }
+
+    // app_<name>_<version> gives a name and a version, else the name is the folder's.
+    function parseName(folder) {
+        const match = folder.match(/^app_(.+)_(v?\d+(?:\.\d+)*)$/i);
+        return match ? { "name": match[1], "version": match[2] } : { "name": folder, "version": "" };
+    }
+
+    function compareApps(a, b) {
+        const x = parseName(baseName(a)), y = parseName(baseName(b));
+        if (x.name !== y.name) return x.name.localeCompare(y.name);
+        const numbers = version => version.replace(/^v/i, "").split(".").map(Number);
+        const p = numbers(x.version), q = numbers(y.version);
+        for (let i = 0; i < Math.max(p.length, q.length); i++) {
+            if ((p[i] || 0) !== (q[i] || 0)) return (q[i] || 0) - (p[i] || 0);
+        }
+        return a.localeCompare(b);
+    }
+
+    // ---- Folders
+
+    function saveFolders(list) {
+        plugin.setSetting("folder", list.map(shortPath).join("; "));
+    }
+
+    // Also takes several folders separated by semicolons.
+    function addFolder(text) {
+        const added = text.split(";").map(fullPath).filter(path => path !== "" && folders.indexOf(path) < 0);
+        if (added.length > 0) saveFolders(folders.concat(added));
+    }
+
+    function removeFolder(path) {
+        const target = fullPath(path);
+        if (folders.indexOf(target) >= 0) saveFolders(folders.filter(folder => folder !== target));
+    }
+
+    // ski gives file:// addresses, zenity gives paths.
+    function pickedPaths(text) {
+        return text.split("\n").map(line => line.startsWith("file://") ? decodeURIComponent(line.slice(7)) : line)
+            .filter(path => path.startsWith("/") && path.indexOf(";") < 0);
+    }
+
+    // The panel holds the keyboard: it is closed for the choice, then opened again.
+    function pickFolders() {
+        page = "folders";
+        const started = plugin.exec(script("pick", [tr("pick_title"), tr("add")]), (code, out) => {
+            const paths = pickedPaths(out);
+            if (paths.length > 0) addFolder(paths.join(";"));
+            if (code === 127) plugin.notify("Flutter", tr("no_program", { "name": "zenity" }));
+            openTab();
+        });
+        if (started) closeTab();
+    }
+
+    function scan() {
+        if (!allowed) return;
+        if (scanning) {
+            scanAgain = true;
+            return;
+        }
+        scanning = plugin.exec(script("scan", folders), (code, out) => {
+            scanning = false;
+            if (scanAgain) {
+                scanAgain = false;
+                scan();
+                return;
+            }
+            const found = out.split("\n");
+            missing = found.filter(line => line.startsWith("?")).map(line => line.slice(1));
+            const list = found.filter(line => line.startsWith("/")).sort(compareApps);
+            if (JSON.stringify(list) !== JSON.stringify(apps)) apps = list;
+            if (list.indexOf(app) < 0 && !running) {
+                const saved = plugin.setting("app", "");
+                app = list.indexOf(saved) >= 0 ? saved : list[0] || "";
+            }
+            scanned = true;
+        });
+    }
+
+    // ---- The app
+
+    function setStatus(key, args) {
+        statusArgs = args || {};
+        statusKey = key;
+    }
+
+    function fail(key, args) {
+        failed = true;
+        setStatus(key, args);
+    }
+
+    function start() {
+        if (running || !scanned) return;
+        wanted = true;
+        failed = false;
+        lines = [];
+        if (!allowed) {
+            fail("denied");
+            return;
+        }
+        if (app === "") {
+            fail("no_app");
+            lines = [folders.length === 0 ? tr("no_folder_help") : tr("no_project_in", { "folders": folders.map(shortPath).join(", ") })];
+            return;
+        }
+        setStatus("compiling");
+        launching = true;
+        // Only one app runs at a time.
+        plugin.exec(script("close-apps"), () => {
+            if (!launching) return;
+            launching = false;
+            runFlutter();
+        });
+    }
+
+    function autoStart() {
+        if (wanted && folders.length > 0 && plugin.setting("autostart", false) === true) start();
+    }
+
+    function runFlutter() {
+        flutterJob = plugin.run(["setpriv", "--pdeathsig", "TERM", "--"].concat(script("run", [app, socket])), {
+            "input": true,
+            "onLine": readLine,
+            "onErrorLine": readLine,
+            "onExit": flutterEnded
+        });
+        if (!flutterJob) fail("denied");
+    }
+
+    function flutterEnded(code) {
+        quitTimer.stop();
+        flutterJob = null;
+        ready = false;
+        if (compositor) compositor.forgetApp();
+        if (relaunch) {
+            relaunch = false;
+            start();
+            return;
+        }
+        if (code === 127 || code === -1) fail("no_program", { "name": code === -1 ? "setpriv" : "flutter" });
+        else if (!allowed) fail("denied");
+        else if (wanted) fail("closed");
+        else setStatus("stopped");
+        // Its folder was removed while it ran.
+        if (apps.indexOf(app) < 0) scan();
+        if (allowed) plugin.exec(script("close-apps"));
+    }
+
+    function stop() {
+        wanted = false;
+        relaunch = false;
+        if (launching) {
+            launching = false;
+            setStatus("stopped");
+        }
+        quit();
+    }
+
+    // "q" lets Flutter close the app. A signal would stop Flutter and leave the app open.
+    function quit() {
+        if (!flutterJob) return;
+        if (ready) {
+            flutterJob.write("q");
+            quitTimer.restart();
+        } else {
+            forceQuit();
+        }
+    }
+
+    function forceQuit() {
+        if (!flutterJob) return;
+        flutterJob.stop();
+        flutterEnded(0);
+    }
+
+    function send(key, text) {
+        if (!ready) return;
+        failed = false;
+        lines = [];
+        setStatus(text);
+        flutterJob.write(key);
+    }
+
+    function reload() {
+        send("r", "Reload…");
+    }
+
+    function restart() {
+        send("R", "Restart…");
+    }
+
+    function readLine(raw) {
+        const line = clean(raw);
+        if (line === "") return;
+        lines = lines.concat([line]).slice(-60);
+        addLog(line);
+        if (/^Flutter run key commands/.test(line)) {
+            ready = true;
+            setStatus("running");
+        } else if (/^Reloaded /.test(line)) {
+            setStatus("reloaded");
+        } else if (/^Restarted application/.test(line)) {
+            setStatus("restarted");
+        } else if (/Try again after fixing|Hot reload was rejected|(^|: )Error: /.test(line)) {
+            fail("error");
+        }
+    }
+
+    // A running app is replaced by the new one.
+    function selectApp(path) {
+        if (path === app || apps.indexOf(path) < 0) return;
+        app = path;
+        plugin.setSetting("app", path);
+        wanted = true;
+        if (flutterJob) {
+            setStatus("switching");
+            relaunch = true;
+            quit();
+        } else if (!launching) {
+            failed = false;
+            lines = [];
+            setStatus("stopped");
+            autoStart();
+        }
+    }
+
+    // Selects the newest version of the app.
+    function selectGroup(name) {
+        const target = groups.find(g => g.name === name);
+        if (target && target !== group) selectApp(target.versions[0].folder);
+    }
+
+    function selectVersion(label) {
+        const target = group ? group.versions.find(v => v.label === label) : null;
+        if (target) selectApp(target.folder);
+    }
+
+    function resizePage(width, height, save) {
+        pageWidth = Math.max(200, Math.min(3840, Math.round(width)));
+        pageHeight = Math.max(200, Math.min(2160, Math.round(height)));
+        if (save) plugin.setSetting("page", [pageWidth, pageHeight]);
+        if (compositor) compositor.pageSize = Qt.size(pageWidth, pageHeight);
+    }
+
+    // ---- Builds
+
+    function setBuild(key, args) {
+        buildArgs = args || {};
+        buildKey = key;
+    }
+
+    function build() {
+        if (app === "" || building || flashing) return;
+        flashAfterBuild = false;
+        startBuild(app);
+    }
+
+    function startBuild(path) {
+        const name = baseName(path);
+        const folder = parentDir(path) + "/build";
+        const log = [];
+        const read = raw => {
+            const line = clean(raw);
+            if (line === "") return;
+            log.push(line);
+            addLog(line);
+        };
+        buildFailed = false;
+        buildProject = path;
+        // Its own process group, stopped as a whole by the script.
+        buildJob = plugin.run(["setpriv", "--pdeathsig", "TERM", "--", "setsid"].concat(script("build", [path, folder, name + ".apk"])), {
+            "onLine": read,
+            "onErrorLine": read,
+            "onExit": code => {
+                buildJob = null;
+                const flashNow = flashAfterBuild && code === 0;
+                flashAfterBuild = false;
+                if (flashNow) {
+                    startFlash(path, true);
+                    return;
+                }
+                endJob(code, code === 0 ? "built" : "build_failed", { "app": name, "file": "build/" + name + ".apk" }, log, shortPath(folder));
+            }
+        });
+        if (buildJob) setBuild("building", { "app": name });
+        else setBuild("denied");
+    }
+
+    function endJob(code, key, args, log, detail) {
+        if (code === 127) {
+            setBuild("no_program", { "name": "flutter" });
+        } else {
+            buildFailed = key === "build_failed" || key === "flash_failed";
+            if (buildFailed) lines = log.slice(-60);
+            setBuild(key, args);
+        }
+        plugin.notify(buildStatus, buildFailed ? log.slice(-3).join("\n") : detail);
+    }
+
+    function cancelBuild() {
+        if (!buildJob) return;
+        buildJob.stop();
+        buildJob = null;
+        flashAfterBuild = false;
+        setBuild("build_cancelled", { "app": baseName(buildProject) });
+    }
+
+    // Installs the app on the phone, after a build if the code has changed.
+    function flash() {
+        if (app === "" || building || flashing) return;
+        startFlash(app, false);
+    }
+
+    function startFlash(path, built) {
+        const name = baseName(path);
+        const log = [];
+        let device = "";
+        const read = raw => {
+            const line = clean(raw);
+            if (line === "") return;
+            if (line.startsWith("DEVICE ")) {
+                device = line.slice(7);
+                setBuild("flash_install", { "app": name });
+                return;
+            }
+            log.push(line);
+            addLog(line);
+        };
+        buildFailed = false;
+        flashJob = plugin.run(script("flash", [path, parentDir(path) + "/build/" + name + ".apk", built ? "built" : ""]), {
+            "onLine": read,
+            "onErrorLine": read,
+            "onExit": code => {
+                flashJob = null;
+                if (code === 20) {
+                    flashAfterBuild = true;
+                    startBuild(path);
+                    return;
+                }
+                const key = { "0": "flash_done", "10": "flash_none", "11": "flash_auth", "12": "no_program" }[code] || "flash_failed";
+                endJob(code, key, { "app": name, "device": device, "name": "adb" }, log, "");
+            }
+        });
+        if (flashJob) setBuild("flash_search");
+        else setBuild("denied");
+    }
+
+    function openBuilds() {
+        if (allowed && app !== "") Quickshell.execDetached(script("open", [parentDir(app) + "/build"]));
+    }
+
+    function measureBuilds() {
+        plugin.exec(script("sizes", apps), (code, out) => {
+            const sizes = {};
+            for (const line of out.split("\n")) {
+                const tab = line.indexOf("\t");
+                if (tab > 0) sizes[line.slice(tab + 1)] = Number(line.slice(0, tab));
+            }
+            buildSizes = sizes;
+        });
+    }
+
+    // The build folder of the app that runs or is being built is in use.
+    function canClean(path) {
+        return apps.indexOf(path) >= 0 && !(running && path === app) && !(building && path === buildProject);
+    }
+
+    // Projects that are not the newest version of their app.
+    function oldVersions() {
+        return groups.reduce((list, g) => list.concat(g.versions.slice(1).map(v => v.folder)), [])
+            .filter(path => canClean(path) && buildSizes[path] > 0);
+    }
+
+    function cleanBuilds(paths) {
+        const list = paths.filter(canClean);
+        if (list.length > 0) plugin.exec(script("clean", list), () => measureBuilds());
+    }
+
+    // ---- Shortcut and tab
+
+    // Also takes other names for the keys, and spaces instead of plus signs.
+    function normalizeShortcut(text) {
+        const names = {
+            "WIN": "SUPER", "WINDOWS": "SUPER", "META": "SUPER", "CONTROL": "CTRL", "STRG": "CTRL", "MAJ": "SHIFT",
+            "ENTER": "RETURN", "ENTRÉE": "RETURN", "ESPACE": "SPACE", "ESC": "ESCAPE", "ÉCHAP": "ESCAPE", "SUPPR": "DELETE"
+        };
+        return text.split(/[+\s]+/).filter(key => key !== "").map(key => names[key.toUpperCase()] || key).join(" + ");
+    }
+
+    function saveShortcut(keys) {
+        recording = false;
+        plugin.setSetting("shortcut", keys);
+    }
+
+    function openTab() {
+        // A panel that changes its size under the pointer would fold: start from a closed one.
+        if (!tabShown && plugin.shell.isOpen("quickactions")) plugin.shell.close("quickactions");
+        // The first call keeps the panel open, the second one chooses the tab.
+        plugin.shell.open("quickactions");
+        plugin.shell.open("quickactions", "p:" + plugin.id + "/flutter");
+        return "shown";
+    }
+
+    function closeTab() {
+        if (tabShown) plugin.shell.close("quickactions");
+        return "hidden";
+    }
+
+    function toggleTab() {
+        return tabShown ? closeTab() : openTab();
+    }
+
+    function attach(window) {
+        if (compositor) compositor.attach(window);
+    }
+
+    function setKeymap(layout, variant) {
+        if (!compositor || !layout) return;
+        compositor.defaultSeat.keymap.layout = layout;
+        compositor.defaultSeat.keymap.variant = variant || "";
+    }
+
+    function createCompositor() {
+        const component = Qt.createComponent("AppCompositor.qml");
+        if (component.status !== Component.Ready) {
+            plugin.log.error(component.errorString());
+            return;
+        }
+        compositor = component.createObject(Qt.application, { "socketName": socket, "pageSize": Qt.size(pageWidth, pageHeight) });
+    }
+
+    // Closes the app of this instance, also when it is still starting.
+    function closeOwnApp() {
+        Quickshell.execDetached(script("close-apps", [socket, "wait"]));
+    }
+
+    onFoldersChanged: scan()
+    onPageChanged: if (page === "builds") measureBuilds()
+    onAllowedChanged: {
+        if (allowed) scan();
+        // Without the permission Flutter is stopped, but not the app it started.
+        else if (running) closeOwnApp();
+    }
+    onPluginChanged: {
+        if (!plugin || compositor) return;
+        createCompositor();
+        const size = plugin.setting("page");
+        if (size && size.length === 2) resizePage(size[0], size[1], false);
+        scan();
+        // The app must use the keyboard layout of the desktop.
+        if (canBind) plugin.exec(script("keymap"), (code, out) => {
+            const [layout, variant] = out.split("\n").map(value => value.replace("[[EMPTY]]", "").trim());
+            setKeymap(layout, variant);
+        });
+    }
+
+    onUnloading: {
+        alive = false;
+        if (running) closeOwnApp();
+        for (const job of [flutterJob, buildJob, flashJob]) if (job) job.stop();
+        // The renderer of the shell can still hold the last picture of the app:
+        // destroying the compositor right now would crash the shell.
+        if (compositor) {
+            compositor.forgetApp();
+            compositor.destroy(6000);
+        }
+    }
+
+    Loader {
+        id: binder
+        active: root.canBind
+        source: "HyprlandShortcut.qml"
+        onLoaded: {
+            item.keys = Qt.binding(() => root.shortcut);
+            item.plugin = Qt.binding(() => root.plugin);
+        }
+    }
+
+    Connections {
+        target: binder.item
+        ignoreUnknownSignals: true
+        function onRefused(reason, keys, previous) {
+            root.plugin.notify("Flutter", root.tr(reason, { "keys": keys }));
+            if (previous !== keys) root.plugin.setSetting("shortcut", previous);
+        }
+    }
+
+    // Flutter did not close the app in time.
+    Timer {
+        id: quitTimer
+        interval: 3000
+        onTriggered: root.forceQuit()
+    }
+
+    Ipc {
+        function toggle(): string { return root.toggleTab(); }
+        function open(): string { return root.openTab(); }
+        function close(): string { return root.closeTab(); }
+        function showPage(name: string): string {
+            root.page = ["folders", "log", "builds"].indexOf(name) >= 0 ? name : "";
+            return root.openTab();
+        }
+        function folders(): string { return root.folders.join("\n"); }
+        function pickFolders() { root.pickFolders(); }
+        function addFolder(path: string) { root.addFolder(path); }
+        function removeFolder(path: string) { root.removeFolder(path); }
+        function shortcut(keys: string) { root.saveShortcut(keys); }
+        function autostart(on: bool) { root.plugin.setSetting("autostart", on); }
+        function start() { root.start(); }
+        function stop() { root.stop(); }
+        function reload() { root.reload(); }
+        function restart() { root.restart(); }
+        function build() { root.build(); }
+        function cancelBuild() { root.cancelBuild(); }
+        function flash() { root.flash(); }
+        function openBuilds() { root.openBuilds(); }
+        function log(): string { return root.logLines.join("\n"); }
+        function apps(): string { return root.apps.join("\n"); }
+        function select(name: string) { root.selectApp(root.apps.find(path => path === name || root.baseName(path) === name) || ""); }
+        function size(width: int, height: int) { root.resizePage(width, height, true); }
+        function status(): string {
+            return root.appName + " : " + root.status + ", " + root.pageWidth + "x" + root.pageHeight + (root.buildStatus !== "" ? ", " + root.buildStatus : "");
+        }
+    }
+}
