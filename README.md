@@ -27,7 +27,7 @@ Run, reload and build your Flutter apps without leaving the desktop, in a quick 
 
 If Flutter is missing, the tab says so and links to the official installation guide. The plugin never installs it by itself.
 
-It asks for two permissions: running programs, to start all of these, and the clipboard, for the **Copy** button of the messages.
+It asks for three permissions: running programs, to start all of these, the clipboard, for the **Copy** button of the messages, and the network, to look for new versions of Flutter and install them. Without the network permission, the plugin does not look for them and the update button is hidden.
 
 ## Install
 

@@ -7,6 +7,8 @@ PluginMain {
     id: root
 
     readonly property bool allowed: plugin !== null && plugin.permissions.has("exec")
+    // Needed to look for a new version of Flutter and to install it.
+    readonly property bool online: allowed && plugin.permissions.has("network")
 
     // Folders to search, separated by semicolons in the setting.
     readonly property string folderSetting: String(plugin ? plugin.setting("folder", "") : "")
@@ -617,7 +619,7 @@ PluginMain {
 
     // Looks for a new version when the tab opens, at most every six hours.
     function checkFlutter() {
-        if (!allowed || flutterMissing || checkingFlutter || upgrading || Date.now() - flutterChecked < 6 * 3600 * 1000) return;
+        if (!online || flutterMissing || checkingFlutter || upgrading || Date.now() - flutterChecked < 6 * 3600 * 1000) return;
         checkingFlutter = plugin.exec(script("upgrade", ["check"]), (code, out) => {
             checkingFlutter = false;
             // Without network, the next opening tries again.
@@ -630,7 +632,7 @@ PluginMain {
 
     // Flutter cannot be replaced while it runs an app.
     function upgradeFlutter() {
-        if (!idle || newFlutter === "") return;
+        if (!online || !idle || newFlutter === "") return;
         if (running) {
             upgradeWaiting = true;
             setBuild("flutter_updating", { "version": newFlutter });
@@ -641,6 +643,13 @@ PluginMain {
     }
 
     function startUpgrade(startAgain) {
+        // The permission was removed while the app was closing.
+        if (!online) {
+            upgradeWaiting = false;
+            setBuild("");
+            if (startAgain) start();
+            return;
+        }
         const version = newFlutter;
         const log = [];
         const read = raw => {
@@ -862,6 +871,7 @@ PluginMain {
     }
     onRunningChanged: if (!running && upgradeWaiting) Qt.callLater(startUpgrade, true)
     onPageChanged: if (page === "builds") measureBuilds()
+    onOnlineChanged: if (online && tabShown) checkFlutter()
     onAllowedChanged: {
         if (allowed) scan();
         // Without the permission Flutter is stopped, but not the app it started.

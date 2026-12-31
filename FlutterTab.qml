@@ -298,7 +298,7 @@ QuickActionTab {
 
         // Shown only if there is a new version of Flutter.
         PluginButton {
-            visible: root.main !== null && root.main.newFlutter !== "" && !root.main.upgrading
+            visible: root.main !== null && root.main.online && root.main.newFlutter !== "" && !root.main.upgrading
             text: root.main ? root.tr("update_flutter", { "version": root.main.newFlutter }) : ""
             enabled: root.main !== null && root.main.idle
             opacity: enabled ? 1 : 0.4

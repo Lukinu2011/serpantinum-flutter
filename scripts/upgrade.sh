@@ -28,8 +28,11 @@ fi
 # In its own session and with its messages in a file, the update goes on if the shell stops:
 # half an update could leave Flutter broken.
 log=$(mktemp) || exit 1
-trap 'rm -f "$log"' EXIT
-setsid flutter --no-color upgrade >"$log" 2>&1 &
+exec 3>"$log" 4<"$log"
+# Deleted right away, it stays usable while it is open: nothing is left behind if the shell stops.
+rm -f "$log"
+setsid flutter --no-color upgrade >&3 2>&1 3>&- 4<&- &
 job=$!
-tail -n +1 -f --pid=$job "$log"
+exec 3>&-
+tail -n +1 -f --pid=$job <&4
 wait $job

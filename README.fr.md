@@ -27,7 +27,7 @@ Lance, recharge et compile tes applications Flutter sans quitter le bureau, dans
 
 Si Flutter est absent, l'onglet le signale et propose le guide d'installation officiel. Le plugin ne l'installe jamais lui-même.
 
-Il demande deux permissions : exécuter des programmes, pour lancer tout cela, et le presse-papiers, pour le bouton **Copier** des messages.
+Il demande trois permissions : exécuter des programmes, pour lancer tout cela, le presse-papiers, pour le bouton **Copier** des messages, et le réseau, pour chercher les nouvelles versions de Flutter et les installer. Sans la permission réseau, le plugin ne les cherche pas et le bouton de mise à jour est masqué.
 
 ## Installer
 
